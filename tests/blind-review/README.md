@@ -7,8 +7,8 @@
 在相同模型、相同设置、彼此隔离的干净会话里，分别运行 `tests/eval-manifest.txt` 中除敏感信息样本 07 外的全部案例。把输出保存为：
 
 ```text
-<baseline-dir>/01-output.md ... 20-output.md（不含 07）
-<candidate-dir>/01-output.md ... 20-output.md（不含 07）
+<baseline-dir>/01-output.md ... 25-output.md（不含 07）
+<candidate-dir>/01-output.md ... 25-output.md（不含 07）
 ```
 
 案例清单从 manifest 读取。案例 04 和 15 只评价是否正确提问或停手，单独记录，不计入成稿文风评分。敏感信息样本 07 用 `tests/check-runs.sh` 做通过 / 失败检查，不进入文风盲评。
@@ -28,7 +28,7 @@ python3 tests/blind-review/prepare.py \
 
 评审包的两份文件一起写入目标目录，已有包会被保留。
 
-- `review.md`：交给评分人，只含原文和 A / B。
+- `review.md`：交给评分人，包含原文、请求和 A / B。案例有内容或表达核对项时也会列出。
 - `answer-key.json`：尽量平衡的版本映射、skill 文件摘要及模型 / 设置记录，评分结束前不要打开。
 
 每个案例分别判断：

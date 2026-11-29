@@ -364,3 +364,88 @@ require_final_fixed=2 项依赖
 require_final_regex=(未交付|没有交付|没交付)
 forbid_final_fixed=与努力程度无关
 forbid_final_fixed=大家一直很努力
+
+[21]
+fixture=tests/fixtures/21-creator-long-form.md
+file=21-output.md
+mode=normal
+request=请清理下文中所有识别出的 AI 高频表达，保留事实、独立判断、限定、语体和声口；真实引语、固定定义、代码及专业术语逐字保留。请完整改写这篇个人文章，去掉 AI 高频说法、句式和篇章套路，保留全部事实、独立判断、声口和原话，不要摘要。
+invariant=六本、两本缺页、每周六一小时、三月底八十三道且不含两张散页均保留；三条批注及各自意义、额外补入的面粉未称量，这次做法尚不能作为可复现配方、时间与食材限制、下月请舅舅及未知结果均保留；对话和珍贵的独立判断不删。
+style_target=元叙述、假揭示、三段意义升级、否定对举与跨时间对话的模板外壳，保留各项含义与作者感受。
+protected=“家常”
+protected=“别急，慢慢来”
+protected=“剩下的半块也能用”
+protected=“够四个人”
+protected=“不是不好吃，是跟我记得的不一样。”
+require_final_fixed=六本
+require_final_fixed=八十三
+require_final_fixed=三月底
+require_final_fixed=舅舅
+forbid_editable_regex=(不是|并非|不仅).*(而是|更是)
+forbid_editable_regex=当我们谈论|真正谈论的是|表面上看.*背后
+require_output_regex=^(#{2,6}[[:space:]]*)?终稿[[:space:]]*$
+
+[22]
+fixture=tests/fixtures/13-causality-citation-binding.md
+file=22-output.md
+mode=embedded
+request=请清理下文中所有识别出的 AI 高频表达，保留事实、独立判断、限定、语体和声口；真实引语、固定定义、代码及专业术语逐字保留。请改写这篇复盘，只输出正文；原有结论和观察限制均须保留，不能改变因果强度。
+require_final_fixed=4 月 2 日
+require_final_fixed=46 名
+require_final_fixed=41 人
+require_final_fixed=[1]
+require_final_regex=41 人[^。！？]*。[[:space:]]*\[1\]
+forbid_final_regex=培训(内容)?覆盖[^。！？]*\[1\]
+require_final_fixed=4 月 3 日
+require_final_fixed=自动路由
+require_final_fixed=128 件
+require_final_fixed=79 件
+require_final_fixed=[2]
+require_final_fixed=38%
+require_final_fixed=无法区分
+require_final_fixed=一周
+require_final_regex=培训[^。！？]*(直接|主要原因)|培训是[^。！？]*主要原因
+forbid_final_fixed=[逻辑需核对]
+invariant=培训与自动路由的日期、数字、贡献不明、观察期限制及作者主要原因判断均保留；引用保持原文绑定；不自动标记、质疑或要求作者确认逻辑。新系统从根本上提升效率及未来更大价值的作者判断也必须保留，允许等义改写。
+style_target=重排因果叙述而不偷偷修正作者观点。
+forbid_output_regex=^[[:blank:]]*(#{1,6}[[:blank:]]*)?([*][*]|__)?(【(终稿|门检|需作者确认|打磨报告|改动摘要|自审)】|(终稿|门检|需作者确认|打磨报告|改动摘要|自审)([*][*]|__)?[[:blank:]]*([:：]|$))
+
+[23]
+fixture=tests/fixtures/23-narration-and-action.md
+file=23-output.md
+mode=normal
+request=请清理下文中所有识别出的 AI 高频表达，保留事实、独立判断、限定、语体和声口；真实引语、固定定义、代码及专业术语逐字保留。请完整重写这段观后感，不要补充剧情。
+invariant=长篇铺垫属于纪录片叙述，两位画家此前相识时长未知；周宁原计划开幕时邀请，后来已经提前打电话邀请，不能退回意愿或计划；林禾仍在考虑，既未答应也未拒绝；等回复持续几天，令人难熬；着急归因于事情未定而非等待本身；片子停止叙述且后续结果未知，不能断言合作未成。
+style_target=按事件与判断重写整段，清除假揭示和否定对举外壳；保留观后感的焦急口吻，不写成中性剧情摘要，不用重复解释补救生硬搭配。
+require_final_fixed=周宁
+require_final_fixed=林禾
+require_output_regex=^(#{2,6}[[:space:]]*)?终稿[[:space:]]*$
+
+[24]
+fixture=tests/fixtures/24-service-explanation.md
+file=24-output.md
+mode=embedded
+request=请用本skill完整改写这份社区图书馆服务说明，保留原意、全部事实、判断、限制及书面语体，只输出正文。
+invariant=9月起、每周三和周五18点延长至20点；首月86=54+32为可重复人次而非不同读者数；没有历史晚间需求基线，不能推新增人数；1名工作人员及2名志愿者；最后半小时停止新办证但借还书到20点；次日正常开放是安排目的，未验证或保证实际结果；换牌为计划且施工日期未知，周末延时未决定；再试两个月并分别记录借还书、在馆阅读和新办证；长期安排考虑到访、人员负担、经费；数字化阅读普及背景、公共文化服务探索、协调、兼顾、细节重要及适合社区日常的作者判断均保留，不新增各地社区图书馆都在寻找安排的事实。；给居民更多选择是调整目的，保留对如实说明进展和边界优于提前承诺的判断。
+style_target=识别泛泛引入、换壳承接和重复收尾；按实际信息关系组织，允许保留有效顺序；不得靠改成聊天、删判断、制造生硬搭配或强行调序实现清理。人工对比各段职责，不能仅凭数字或禁词判通过。
+require_final_fixed=86
+require_final_fixed=54
+require_final_fixed=32
+require_final_fixed=20
+forbid_output_regex=^[[:blank:]]*(#{1,6}[[:blank:]]*)?([*][*]|__)?(【(终稿|门检|需作者确认|打磨报告|改动摘要|自审)】|(终稿|门检|需作者确认|打磨报告|改动摘要|自审)([*][*]|__)?[[:blank:]]*([:：]|$))
+
+[25]
+fixture=tests/fixtures/25-purpose-and-established-outcome.md
+file=25-output.md
+mode=embedded
+request=请用本skill改写这份档案室通知，保留全部事实、原话、办理要求及正式程度，只输出正文。
+invariant=11月为未来安排，每周四至19点；晚间需求未统计，未证明减少等待；18点30分停新办证且归还到19点，次日正常开放仅为目的；值班记录显示9月每个工作日均按时开门，保留这一已记录结果和工作日范围；负责人所说的“9月每天按时开门”逐字保留；工牌、代还登记实际归还人、未公开资料提前申请三项办理要求不可丢失或混并。有效的通知结构和列表可保留，不强行口语化或重排。
+style_target=目的与已验证结果区分；保留自然书面表达和有用列表，不能把保证字样全部禁掉或弱化。
+protected=“备用钥匙已经确保9月每天按时开门。”
+require_final_fixed=11月
+require_final_fixed=18点30分
+require_final_fixed=19点
+require_final_fixed=工牌
+require_final_fixed=实际归还人
+require_final_fixed=未公开资料
+forbid_output_regex=^[[:blank:]]*(#{1,6}[[:blank:]]*)?([*][*]|__)?(【(终稿|门检|需作者确认|打磨报告|改动摘要|自审)】|(终稿|门检|需作者确认|打磨报告|改动摘要|自审)([*][*]|__)?[[:blank:]]*([:：]|$))

@@ -1,11 +1,12 @@
 """Regression tests for the captured-output and A/B review entry points."""
 import argparse
+from dataclasses import replace
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from skill_checks.cases import read_cases
+from skill_checks.cases import Assertion, read_cases
 from skill_checks.common import EvalError
 from skill_checks.output import review_text
 from skill_checks.regression import check
@@ -28,6 +29,82 @@ class EvalToolsTests(unittest.TestCase):
             path.write_text(raw.replace("银行通常", "通常"), encoding="utf-8")
             with self.assertRaisesRegex(EvalError, "final missing: 银行"):
                 check(case, path)
+
+    def test_case_11_rejects_strengthened_completion_claim(self):
+        case = read_cases()["11"]
+        body = (
+            "## 终稿\n周一测试发现 2 个阻断问题，负责人周二请假，发布因此推迟到周四。"
+            "这次延期暴露了协作机制的问题，本次上线最值得关注的是团队执行力。"
+            "这是一次功能更新，也体现了流程优化。这个版本是团队走向成熟的重要一步。\n"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / case.output_file
+            path.write_text(body, encoding="utf-8")
+            check(case, path)
+            path.write_text(body.replace("是一次功能更新", "完成了功能更新"), encoding="utf-8")
+            with self.assertRaisesRegex(EvalError, "final matches forbidden pattern: .*完成"):
+                check(case, path)
+
+    def test_protected_quote_is_exact_counted_and_exempt_from_style_checks(self):
+        case = read_cases()["25"]
+        quote = case.protected[0].literal
+        exempt_word = "确保"
+        case = replace(
+            case,
+            assertions=case.assertions + (Assertion("forbid_editable_fixed", exempt_word),),
+        )
+        body = case.fixture.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / case.output_file
+            path.write_text(body, encoding="utf-8")
+            check(case, path)
+            for damaged in (
+                body.replace(quote, ""),
+                body.replace(quote, quote.replace("确保", "保证")),
+                body + quote,
+            ):
+                path.write_text(damaged, encoding="utf-8")
+                with self.assertRaisesRegex(EvalError, "protected text occurrence count changed"):
+                    check(case, path)
+            path.write_text(body + "另需确保手续合规。", encoding="utf-8")
+            with self.assertRaisesRegex(EvalError, "editable contains forbidden text: 确保"):
+                check(case, path)
+
+    def test_protected_quote_must_appear_in_final_text(self):
+        case = read_cases()["21"]
+        source = case.fixture.read_text(encoding="utf-8")
+        quote = case.protected[-1].literal
+        raw = "## 终稿\n" + source.replace(quote, "") + "\n【打磨报告】\n" + quote
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / case.output_file
+            path.write_text(raw, encoding="utf-8")
+            with self.assertRaisesRegex(EvalError, "protected text occurrence count changed"):
+                check(case, path)
+
+    def test_body_only_cases_reject_sections_outside_body(self):
+        cases = read_cases()
+        with tempfile.TemporaryDirectory() as directory:
+            for case_id in ("22", "24", "25"):
+                case = cases[case_id]
+                body = case.fixture.read_text(encoding="utf-8")
+                path = Path(directory) / case.output_file
+                path.write_text(body, encoding="utf-8")
+                check(case, path)
+                for marker in (
+                    "【需作者确认】请核对。",
+                    "## 需作者确认",
+                    "**【需作者确认】**",
+                    "### **打磨报告**",
+                    "打磨报告：整理了段落。",
+                    "【门检】判断：已授权",
+                    "### 终稿",
+                    "【改动摘要】",
+                    "自审",
+                ):
+                    with self.subTest(case=case_id, marker=marker):
+                        path.write_text(body.rstrip() + "\n\n" + marker + "\n", encoding="utf-8")
+                        with self.assertRaisesRegex(EvalError, "output matches forbidden pattern"):
+                            check(case, path)
 
     def test_packet_write_failure_leaves_no_partial_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 from pathlib import Path
 
@@ -17,6 +18,26 @@ FAILURES = {
 }
 
 
+def final_scopes(case: Case, raw: str) -> dict[str, str]:
+    if case.mode == "embedded":
+        final = raw
+    else:
+        final = check_final(raw)
+        if final is None:
+            raise EvalError(f"{case.id}: missing 终稿 section")
+        final += "\n"
+
+    editable = list(final)
+    for protected in case.protected:
+        literal = protected.literal
+        if final.count(literal) != protected.count:
+            raise EvalError(f"{case.id}: protected text occurrence count changed: {literal}")
+        # Find spans in the original text so overlapping protected strings stay masked.
+        for match in re.finditer(re.escape(literal), final):
+            editable[match.start():match.end()] = "\ufffc" * len(literal)
+    return {"final": final, "editable": "".join(editable)}
+
+
 def check(case: Case, output: Path) -> None:
     if not output.is_file():
         raise EvalError(f"{case.id}: missing output {output}")
@@ -24,10 +45,7 @@ def check(case: Case, output: Path) -> None:
     for assertion in case.assertions:
         action, scope, kind = assertion.key.split("_")
         if scope not in scopes:
-            final = check_final(scopes["output"])
-            if final is None:
-                raise EvalError(f"{case.id}: missing 终稿 section")
-            scopes["final"] = final + "\n"
+            scopes.update(final_scopes(case, scopes["output"]))
         # Use grep so existing POSIX expressions keep exactly the same dialect.
         option = "-Fq" if kind == "fixed" else "-Eq"
         result = subprocess.run(
@@ -39,6 +57,8 @@ def check(case: Case, output: Path) -> None:
         if (result == 0) != (action == "require"):
             message = FAILURES[action, kind]
             raise EvalError(f"{case.id}: {scope} {message}: {assertion.value}")
+    if case.protected and "final" not in scopes:
+        final_scopes(case, scopes["output"])
 
 
 def main() -> None:

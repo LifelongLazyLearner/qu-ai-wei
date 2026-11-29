@@ -79,6 +79,10 @@ def build_packet(args: argparse.Namespace, manifest: dict[str, Case]) -> None:
                 "",
             ]
         )
+        if case.invariants:
+            review.extend(["内容核对", *[f"- {item}" for item in case.invariants], ""])
+        if case.style_targets:
+            review.extend(["表达核对", *[f"- {item}" for item in case.style_targets], ""])
         mapping: dict[str, str] = {}
         hashes: dict[str, str] = {}
         for label, (source, text) in zip(("A", "B"), labels):
