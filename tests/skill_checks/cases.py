@@ -4,24 +4,30 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from .common import ROOT, EvalError
+from .common import ROOT, EvalError, read_text
 from .manifests import read_sections
 
 MANIFEST = ROOT / "tests/eval-manifest.txt"
 # Preserve the historical order in which the run checker reports failures.
 CHECK_KEYS = tuple(
     f"{action}_{scope}_{kind}"
-    for scope in ("output", "final")
+    for scope in ("output", "final", "editable")
     for kind in ("fixed", "regex")
     for action in ("require", "forbid")
 )
-META_KEYS = {"fixture", "file", "mode", "request", "note"}
+META_KEYS = {"fixture", "file", "mode", "request", "note", "protected", "invariant", "style_target"}
 
 
 @dataclass(frozen=True)
 class Assertion:
     key: str
     value: str
+
+
+@dataclass(frozen=True)
+class ProtectedText:
+    literal: str
+    count: int
 
 
 @dataclass(frozen=True)
@@ -32,6 +38,9 @@ class Case:
     mode: str
     request: str
     assertions: tuple[Assertion, ...]
+    protected: tuple[ProtectedText, ...] = ()
+    invariants: tuple[str, ...] = ()
+    style_targets: tuple[str, ...] = ()
 
 
 def read_cases(path: Path = MANIFEST) -> dict[str, Case]:
@@ -40,6 +49,15 @@ def read_cases(path: Path = MANIFEST) -> dict[str, Case]:
         fixture = ROOT / section.single("fixture")
         if not fixture.is_file():
             raise EvalError(f"{case_id}: missing eval fixture: {fixture}")
+        protected = []
+        literals = section.many("protected")
+        if literals:
+            source = read_text(fixture)
+            for literal in literals:
+                count = source.count(literal)
+                if not count:
+                    raise EvalError(f"{case_id}: protected text absent from fixture: {literal}")
+                protected.append(ProtectedText(literal, count))
         cases[case_id] = Case(
             id=case_id,
             fixture=fixture,
@@ -51,5 +69,8 @@ def read_cases(path: Path = MANIFEST) -> dict[str, Case]:
                 for key in CHECK_KEYS
                 for value in section.many(key)
             ),
+            protected=tuple(protected),
+            invariants=section.many("invariant"),
+            style_targets=section.many("style_target"),
         )
     return cases

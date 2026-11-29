@@ -161,7 +161,7 @@ def main() -> None:
             raise EvalError('VERSION must use X.Y.Z')
         cases = read_cases()
         # Keep the reviewed regression inventory while permitting new cases.
-        missing = {f'{number:02}' for number in range(1, 21)} - cases.keys()
+        missing = {f'{number:02}' for number in range(1, 26)} - cases.keys()
         if missing:
             raise EvalError(f'missing required regression cases: {", ".join(sorted(missing))}')
         print(f'manifest and fixture checks ok: {len(cases)} cases')
