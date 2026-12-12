@@ -30,7 +30,9 @@ bash tests/validate.sh --local
 
 1. 新建一个不带本仓库讨论记录的干净会话。
 2. 按 `tests/eval-manifest.txt` 的 `request` 处理对应 `fixture`。
-3. 把清单中的输出保存到本地 `tests/runs/<版本-模型>/`，文件名取清单中的 `file` 值。
+3. 把26–32 补充英语、繁體中文、西班牙语、混合语言、叙事、技术文字和 README 的同语言改写。
+
+清单中的输出保存到本地 `tests/runs/<版本-模型>/`，文件名取清单中的 `file` 值。
 4. 运行：
 
 ```bash

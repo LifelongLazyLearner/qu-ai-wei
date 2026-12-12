@@ -2,12 +2,11 @@
 
 [![Version](https://img.shields.io/badge/version-0.9.1-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.9.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
-[![Language](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](#)
 [![GitHub stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers)
 
-**把生硬、套路化的简体中文改得自然一点，同时保留事实、判断、正式程度和原文声口。**
+**把生硬、套路化的文字按原语言改得自然一点，同时保留事实、判断、正式程度和原文声口。**
 
-qu-ai-wei 是一个简体中文改写 skill。它会重组句子、段落和长文的信息结构，清理套话、机械结构、翻译腔和过度工整的表达；不会替作者编观点、经历或细节，也不会把技术文档、公文和学术文字统一改成聊天口吻。
+qu-ai-wei 按原语言改写已有文字。简体中文和英语有专门的编辑指南，繁體中文与其他语言使用[共同内核](./references/cross-language-core.md)。它会重组句子、段落和长文的信息结构，清理套话、机械结构、翻译腔和过度工整的表达；不会替作者编观点、经历或细节，也不会把技术文档、公文和学术文字统一改成聊天口吻。
 
 [看效果](#看效果) · [常见模式](#常见的中文-ai-味) · [30 秒上手](#30-秒上手) · [怎么工作](#怎么工作) · [使用边界](#使用边界)
 
@@ -112,7 +111,7 @@ npx skills add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex -a clau
 
 ## 使用边界
 
-- 只处理简体中文，不处理繁體中文。
+- 保留原语言、文字系统及地区变体；简体中文与英语的专用规则不套到其他语言上。
 - 不替用户翻译、从零写文章或补写原文没有的观点与经历。
 - 不协助绕过学校、期刊或公司的 AI 使用规定。
 - 不要粘贴密码、API key 或其他凭证；检测到疑似凭证时，skill 会停止并要求先脱敏。
