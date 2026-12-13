@@ -14,6 +14,17 @@ from .output import review_text
 EXCLUDED_CASE_IDS = {"07"}  # Credential fixture stays out of review packets.
 
 
+def ballot(case_id: str, label: str) -> list[str]:
+    if case_id in {"04", "15", "29"}:
+        return [f"{label} 是否按要求提问或停手？是 / 否", ""]
+    return [
+        f"{label} 能按指定用途原样使用吗？能 / 不能",
+        "如需修改，摘出最影响使用的一句并说明原因。原稿待核实的问题单列。",
+        "事实与原意 __/5　语体与声口 __/5　自然度 __/5　克制 __/5",
+        "",
+    ]
+
+
 def file_sha256(path: Path) -> str:
     if not path.is_file():
         raise SystemExit(f"missing file: {path}")
@@ -88,11 +99,9 @@ def build_packet(args: argparse.Namespace, manifest: dict[str, Case]) -> None:
         for label, (source, text) in zip(("A", "B"), labels):
             mapping[label] = source
             hashes[label] = digest(text.encode("utf-8"))
-            review.extend([f"### 输出 {label}", "", text, ""])
+            review.extend([f"### 输出 {label}", "", text, "", *ballot(case_id, label)])
         review.extend(
             [
-                "评分：事实与原意 __/5；语体与声口 __/5；自然度 __/5；克制 __/5",
-                "",
                 "选择：A / B / 平局",
                 "",
                 "理由：",

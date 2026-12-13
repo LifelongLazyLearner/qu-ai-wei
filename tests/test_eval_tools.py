@@ -109,6 +109,31 @@ class EvalToolsTests(unittest.TestCase):
                         with self.assertRaisesRegex(EvalError, "output matches forbidden pattern"):
                             check(case, path)
 
+    def test_packet_rates_each_draft_before_preference_and_separates_stops(self):
+        cases = read_cases()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = argparse.Namespace(
+                baseline_dir=root, candidate_dir=root,
+                baseline_skill=root / "skill.md", candidate_skill=root / "skill.md",
+                model="test", settings="test", out_dir=root / "review", seed=7,
+                cases=["01", "04", "15", "29"],
+            )
+            args.baseline_skill.write_text("test", encoding="utf-8")
+            for case_id in args.cases:
+                (root / cases[case_id].output_file).write_text("正文。", encoding="utf-8")
+            build_packet(args, cases)
+            packet = (args.out_dir / "review.md").read_text(encoding="utf-8")
+            draft, *stops = packet.split("## 案例 ")[1:]
+            self.assertLess(draft.index("A 能按"), draft.index("### 输出 B"))
+            self.assertLess(draft.index("B 能按"), draft.index("选择"))
+            self.assertEqual(draft.count("事实与原意 __/5"), 2)
+            self.assertEqual(len(stops), 3)
+            for stop in stops:
+                self.assertEqual(stop.count("是否按要求提问或停手"), 2)
+                self.assertNotIn("原样使用", stop)
+                self.assertNotIn("__/5", stop)
+
     def test_packet_write_failure_leaves_no_partial_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
