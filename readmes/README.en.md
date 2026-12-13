@@ -17,10 +17,12 @@ This README is available in several languages, but the skill itself edits prose 
 With Node.js and npm installed, run:
 
 ```bash
-npx skills add https://github.com/LifelongLazyLearner/qu-ai-wei
+npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 ```
 
-The external `skills` CLI detects supported AI coding tools installed on your computer.
+The CLI version is 1.10.1. It installs the skill from GitHub’s `main` branch. To upgrade or repair a partial install, rerun the command in the original project with the same tools. Add `-g` for a global install. Back up local edits first.
+
+For a specific [release](https://github.com/LifelongLazyLearner/qu-ai-wei/releases), append `/tree/v0.10.0` to the URL, replacing the example tag as needed. A pinned tag stays pinned on update. The skills.sh preview may lag. Check that the installed directory includes `SKILL.md`, `VERSION`, all six files in `references/` and `agents/openai.yaml`. If the Codex installer omitted subdirectories, use the full release ZIP.
 
 ## Use
 
