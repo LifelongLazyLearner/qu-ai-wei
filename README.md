@@ -1,5 +1,10 @@
 # 去 AI 味（qu-ai-wei）
 
+[![Version](https://img.shields.io/badge/version-0.10.0-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.0)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![Language](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](#)
+[![GitHub stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers)
+
 qu-ai-wei 帮你把生硬的简体中文改得自然些，尽量保留原意和你的口吻。
 
 [用自己的稿子试](#拿自己的稿子试) · [直接安装](#30-秒上手)
@@ -238,12 +243,7 @@ npx skills add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex -a clau
 - 不协助绕过学校、期刊或公司的 AI 使用规定。
 - 不要粘贴密码、API key 或其他凭证；检测到疑似凭证时，skill 会停止并要求先脱敏。
 
-[![Version](https://img.shields.io/badge/version-0.9.1-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.9.1)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
-[![Language](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](#)
-[![GitHub stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers)
-
-> **0.x 开发版（最近发布 [v0.9.1](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.9.1)）：** qu-ai-wei 仍在迭代，规则、分类、调用方式和输出格式可能变动。最新发布版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)；欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
+> **0.x 开发版（最近发布 [v0.10.0](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.0)）：** qu-ai-wei 仍在迭代，规则、分类、调用方式和输出格式可能变动。最新发布版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)；欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
 
 ## 参与维护
 
@@ -252,3 +252,13 @@ npx skills add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex -a clau
 ## 来源与许可
 
 方法受 [humanizer](https://github.com/blader/humanizer) 启发，中文翻译腔规则参考 [yage.ai](https://yage.ai/share/ai-chinese-translationese-20260418.html)。本项目采用 [MIT License](./LICENSE)。
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=lifelonglazylearner%2Fqu-ai-wei&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=lifelonglazylearner/qu-ai-wei&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=lifelonglazylearner/qu-ai-wei&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=lifelonglazylearner/qu-ai-wei&type=date&legend=top-left" />
+  </picture>
+</a>
