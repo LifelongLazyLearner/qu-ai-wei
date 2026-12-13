@@ -21,12 +21,15 @@ class EvalToolsTests(unittest.TestCase):
 
     def test_assertions_keep_output_and_final_scopes(self):
         case = read_cases()["09"]
-        raw = "## 终稿\n撤销尚未结算的授权，并非退款。银行通常在三个工作日内恢复可用额度。\n【打磨报告】\n银行。\n"
+        raw = (
+            "【门检】判断：AI 高频写作症状\n## 终稿\n撤销尚未结算的授权，并非退款。银行通常会在三个工作日内恢复可用额度。\n"
+            "【打磨报告】\n· 结构：先说操作\n· 语言：拆句\n· 保留：「银行通常会在三个工作日内恢复可用额度」\n"
+        )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / case.output_file
             path.write_text(raw, encoding="utf-8")
             check(case, path)
-            path.write_text(raw.replace("银行通常", "通常"), encoding="utf-8")
+            path.write_text(raw.replace("银行通常", "通常", 1), encoding="utf-8")
             with self.assertRaisesRegex(EvalError, "final missing: 银行"):
                 check(case, path)
 

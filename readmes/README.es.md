@@ -10,9 +10,7 @@ El README está disponible en varios idiomas, pero el skill edita textos cuyo id
 
 ## Demostración
 
-![qu-ai-wei elimina fórmulas vacías y conserva los hechos de un borrador en chino simplificado](../assets/demo.gif)
-
-El ejemplo elimina una introducción genérica, una fórmula enfática innecesaria y un eslogan, pero conserva los dos hechos del original. Los límites de edición se explican en [`references/examples.md`](../references/examples.md).
+[Compara tres borradores en chino simplificado y sus versiones revisadas](../README.md#看效果). Elige antes de descubrir qué versión usó qu-ai-wei. Consulta también los [ejemplos de edición](../references/examples.md).
 
 ## Instalación
 
@@ -29,12 +27,12 @@ El `skills` CLI externo detectará las herramientas de programación con IA comp
 Después de instalarlo, inicia una sesión nueva o vuelve a cargar los skills según las instrucciones de tu herramienta. A continuación, escribe:
 
 ```text
-/qu-ai-wei
+Usa qu-ai-wei para que este texto en chino simplificado suene natural. Conserva el sentido y la voz. Devuelve solo el texto final.
 
 [pega aquí un texto en chino simplificado]
 ```
 
-En el modo normal, qu-ai-wei comprueba la autorización y el contenido protegido, y después entrega la versión final con un informe breve. Una petición explícita de reescritura, edición, pulido, eliminación del tono de IA o uso de este skill autoriza a editar incluso un texto humano. Solo se detiene ante una voz humana cuando se proporciona texto sin ninguna instrucción de edición. Si el original ya es natural, no fuerza cambios.
+Si se puede editar el texto sin riesgos, esta solicitud devuelve solo la versión final. Omite la última frase para usar el modo normal. En el modo normal, qu-ai-wei comprueba la autorización y el contenido protegido, y después entrega la versión final con un informe breve. Una petición explícita de reescritura, edición, pulido, eliminación del tono de IA o uso de este skill autoriza a editar incluso un texto humano. Solo se detiene ante una voz humana cuando se proporciona texto sin ninguna instrucción de edición. Si el original ya es natural, no fuerza cambios.
 
 ## Solo el texto final
 
