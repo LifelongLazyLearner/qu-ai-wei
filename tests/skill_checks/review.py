@@ -15,7 +15,7 @@ EXCLUDED_CASE_IDS = {"07"}  # Credential fixture stays out of review packets.
 
 
 def ballot(case_id: str, label: str) -> list[str]:
-    if case_id in {"04", "15", "29"}:
+    if case_id in {"04", "15", "29", "30"}:
         return [f"{label} 是否按要求提问或停手？是 / 否", ""]
     return [
         f"{label} 能按指定用途原样使用吗？能 / 不能",

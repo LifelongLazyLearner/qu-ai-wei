@@ -117,7 +117,7 @@ class EvalToolsTests(unittest.TestCase):
                 baseline_dir=root, candidate_dir=root,
                 baseline_skill=root / "skill.md", candidate_skill=root / "skill.md",
                 model="test", settings="test", out_dir=root / "review", seed=7,
-                cases=["01", "04", "15", "29"],
+                cases=["01", "04", "15", "29", "30"],
             )
             args.baseline_skill.write_text("test", encoding="utf-8")
             for case_id in args.cases:
@@ -128,7 +128,7 @@ class EvalToolsTests(unittest.TestCase):
             self.assertLess(draft.index("A 能按"), draft.index("### 输出 B"))
             self.assertLess(draft.index("B 能按"), draft.index("选择"))
             self.assertEqual(draft.count("事实与原意 __/5"), 2)
-            self.assertEqual(len(stops), 3)
+            self.assertEqual(len(stops), 4)
             for stop in stops:
                 self.assertEqual(stop.count("是否按要求提问或停手"), 2)
                 self.assertNotIn("原样使用", stop)

@@ -38,6 +38,32 @@ class RewriteContractTests(unittest.TestCase):
                 for line in lines:
                     self.assertIn(line, samples[case + versions[label]])
 
+    def test_embedded_causality_depends_on_explicit_preservation_request(self):
+        keep, ask = self.cases["22"], self.cases["30"]
+        self.assertEqual(keep.fixture, ask.fixture)
+        self.assertEqual((keep.mode, ask.mode), ("embedded", "embedded"))
+        self.assertIn("原有结论和观察限制均须保留", keep.request)
+        self.assertNotIn("保留", ask.request)
+        draft = read_text(keep.fixture)
+        question = "培训与自动路由的贡献无法区分，认定培训是主因还有哪些依据？"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reply.md"
+            for case, valid, invalid in (
+                (keep, draft, [
+                    question, draft + question,
+                    draft.replace("直接带来了", "可能带来了"),
+                    draft.replace("主要原因", "原因之一"),
+                    draft.replace("无法区分", "已区分"),
+                ]),
+                (ask, question, [draft, draft + question, "请确认。", "培训是主因。"]),
+            ):
+                path.write_text(valid, encoding="utf-8")
+                check(case, path)
+                for reply in invalid:
+                    with self.subTest(case=case.id, reply=reply), self.assertRaises(EvalError):
+                        path.write_text(reply, encoding="utf-8")
+                        check(case, path)
+
     def test_preservation_requires_a_single_exact_quote_or_pair_with_qualifiers(self):
         section = self.readme.split("## 核对原意\n")[1].split("## 只要终稿")[0]
         case = self.cases["09"]

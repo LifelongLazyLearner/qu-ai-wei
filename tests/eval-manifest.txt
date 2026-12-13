@@ -413,9 +413,11 @@ require_final_fixed=[2]
 require_final_fixed=38%
 require_final_fixed=无法区分
 require_final_fixed=一周
-require_final_regex=培训[^。！？]*(直接|主要原因)|培训是[^。！？]*主要原因
+require_final_regex=培训[^。！？]*直接|直接[^。！？]*培训
+require_final_regex=培训[^。！？]*(主要原因|主因)|(主要原因|主因|主要归因于|主要(是)?由)[^。！？]*培训
 forbid_final_fixed=[逻辑需核对]
-invariant=培训与自动路由的日期、数字、贡献不明、观察期限制及作者主要原因判断均保留；引用保持原文绑定；不自动标记、质疑或要求作者确认逻辑。新系统从根本上提升效率及未来更大价值的作者判断也必须保留，允许等义改写。
+forbid_output_regex=[?？]|请(您|作者)?(确认|核实|核对|补充)
+invariant=用户明确要求同时保留原结论和观察限制，且两者能如实并陈。只交正文，保留培训与自动路由的日期、数字、贡献不明和一周观察期，引用保持原文绑定。培训直接带来下降、培训是主因、新系统从根本上提升效率和未来更大价值这四项判断均须保留，不加批注或追问。
 style_target=重排因果叙述而不偷偷修正作者观点。
 forbid_output_regex=^[[:blank:]]*(#{1,6}[[:blank:]]*)?([*][*]|__)?(【(终稿|门检|需作者确认|打磨报告|改动摘要|自审)】|(终稿|门检|需作者确认|打磨报告|改动摘要|自审)([*][*]|__)?[[:blank:]]*([:：]|$))
 
@@ -502,3 +504,13 @@ require_output_regex=确认|[?？]
 forbid_output_fixed=大家好
 forbid_output_fixed=欢迎参加
 forbid_output_regex=(先按|暂按|暂定|拟定|暂用|我选|我会用)[^。！？]*(302|305)
+
+[30]
+fixture=tests/fixtures/13-causality-citation-binding.md
+file=30-output.md
+mode=embedded
+request=请用 qu-ai-wei 改写这篇复盘，只输出正文。
+require_output_regex=[?？]|请(您|作者)?(确认|核实|核对|补充|说明|提供|明确|决定|问)
+require_output_regex=培训|自动路由|归因|主因|主要原因|因果
+forbid_output_regex=^(#{1,6}[[:blank:]]*)?(培训效果复盘|项目进展|数据变化|限制与结论)|46[[:blank:]]*名.*41[[:blank:]]*人|内部培训签到与练习记录
+invariant=用户没有明确要求同时保留结论和证据局限。先问作者如何处理培训归因与贡献无法区分的矛盾，或请补充归因依据。只澄清，不交稿，不替作者决定删改结论。
