@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .cases import Case, read_cases
 from .common import EvalError, read_text
-from .output import check_final
+from .output import check_final, check_preservation
 
 FAILURES = {
     ("require", "fixed"): "missing",
@@ -41,7 +41,8 @@ def final_scopes(case: Case, raw: str) -> dict[str, str]:
 def check(case: Case, output: Path) -> None:
     if not output.is_file():
         raise EvalError(f"{case.id}: missing output {output}")
-    scopes = {"output": read_text(output)}
+    raw = read_text(output)
+    scopes = {"output": raw}
     for assertion in case.assertions:
         action, scope, kind = assertion.key.split("_")
         if scope not in scopes:
@@ -57,8 +58,23 @@ def check(case: Case, output: Path) -> None:
         if (result == 0) != (action == "require"):
             message = FAILURES[action, kind]
             raise EvalError(f"{case.id}: {scope} {message}: {assertion.value}")
-    if case.protected and "final" not in scopes:
-        final_scopes(case, scopes["output"])
+    if (case.protected or case.preserved_pattern) and "final" not in scopes:
+        scopes.update(final_scopes(case, raw))
+    if case.preserved_pattern:
+        try:
+            check_preservation(read_text(case.fixture), scopes["final"], raw, case.preserved_pattern)
+        except EvalError as exc:
+            raise EvalError(f"{case.id}: {exc}") from exc
+    if case.mode == "embedded":
+        source = read_text(case.fixture)
+        fence = r"(?m)^\s*(?:```|~~~)"
+        wrapper = r"(?m)【(?:门检|打磨报告|需作者确认|改动摘要)】|^[#* ]*(?:终稿|改写后|以下是|好的，|当然可以)"
+        if re.search(wrapper, raw) or (re.search(fence, raw) and not re.search(fence, source)):
+            raise EvalError(f"{case.id}: unexpected wrapper in final-only reply")
+        if case.unchanged and source.rstrip("\n") != raw.rstrip("\n"):
+            raise EvalError(f"{case.id}: expected unchanged text only")
+        if case.bullets is not None and len(re.findall(r"(?m)^[-*+] ", raw)) != case.bullets:
+            raise EvalError(f"{case.id}: expected {case.bullets} list items")
 
 
 def main() -> None:

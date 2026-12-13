@@ -10,9 +10,7 @@ This README is available in several languages, but the skill itself edits prose 
 
 ## See It Work
 
-![qu-ai-wei removes boilerplate while preserving the facts in a Simplified Chinese draft](../assets/demo.gif)
-
-The example removes a generic opening, an unnecessary emphasis cue, and a slogan while preserving the two stated facts. See [`references/examples.md`](../references/examples.md) for the editing boundaries behind the example.
+[Compare three Simplified Chinese drafts and their rewrites](../README.md#看效果). Pick a version before revealing which one used qu-ai-wei. See the [editing examples](../references/examples.md) for details.
 
 ## Install
 
@@ -29,12 +27,12 @@ The external `skills` CLI detects supported AI coding tools installed on your co
 After installation, start a new session or reload skills as required by your tool, then ask:
 
 ```text
-/qu-ai-wei
+Use qu-ai-wei to edit the following Simplified Chinese text naturally. Preserve the meaning and voice. Return only the final text.
 
 [paste Simplified Chinese text]
 ```
 
-By default, qu-ai-wei checks editing authority and protected content, then returns a final version with a short polishing report. An explicit request to rewrite, edit, polish, humanize, or use this skill authorizes editing even when the text is human-written. It leaves the text alone when the request does not authorize editing. An authorized edit can still keep wording that already reads naturally.
+This request returns just the text when safe. Omit “Return only the final text” for normal mode. In normal mode, qu-ai-wei checks editing authority and protected content, then returns a final version with a short polishing report. An explicit request to rewrite, edit, polish, humanize, or use this skill authorizes editing even when the text is human-written. It leaves the text alone when the request does not authorize editing. An authorized edit can still keep wording that already reads naturally.
 
 ## Final Text Only
 

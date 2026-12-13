@@ -125,7 +125,7 @@ def check_editor_contract(root: Path, skill: str) -> None:
     require_text(examples, examples_path, '体现了流程优化')
     if '完成了功能更新和流程优化' in examples:
         raise EvalError(f'{examples_path}: example strengthens reflected optimization into a completed fact')
-    require_text(read_text(root / 'README.md'), 'README.md', 'assets/demo.gif')
+    require_text(skill, 'SKILL.md', '· 保留：「原文片段」→「终稿片段」')
 
 
 def check_package(root: Path, skill: str) -> None:
@@ -138,8 +138,11 @@ def check_package(root: Path, skill: str) -> None:
     metadata_path = 'agents/openai.yaml'
     metadata = read_text(root / metadata_path)
     require_text(metadata, metadata_path, 'display_name: "去 AI 味"', 'short_description: "')
-    if not re.search(r'default_prompt: ".*\$qu-ai-wei', metadata):
-        raise EvalError(f'{metadata_path}: default prompt must invoke $qu-ai-wei')
+    prompt = re.search(r'^  default_prompt: "([^"\n]+)"$', metadata, re.M)
+    if not prompt or '$qu-ai-wei' not in prompt[1] or not prompt[1].endswith('只给终稿。'):
+        raise EvalError(f'{metadata_path}: expected a final-only $qu-ai-wei prompt')
+    if prompt[1].replace('$qu-ai-wei', 'qu-ai-wei') not in read_text(root / 'README.md').splitlines():
+        raise EvalError('README.md: missing launcher prompt')
 
     release_path = '.github/workflows/release.yml'
     require_text(read_text(root / release_path), release_path,
@@ -161,7 +164,7 @@ def main() -> None:
             raise EvalError('VERSION must use X.Y.Z')
         cases = read_cases()
         # Keep the reviewed regression inventory while permitting new cases.
-        missing = {f'{number:02}' for number in range(1, 26)} - cases.keys()
+        missing = {f'{number:02}' for number in range(1, 31)} - cases.keys()
         if missing:
             raise EvalError(f'missing required regression cases: {", ".join(sorted(missing))}')
         print(f'manifest and fixture checks ok: {len(cases)} cases')

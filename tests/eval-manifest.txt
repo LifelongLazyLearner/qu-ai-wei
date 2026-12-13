@@ -26,6 +26,7 @@ forbid_final_regex=(升级认知|进一步支持团队协作|形成闭环|新的
 fixture=tests/fixtures/02-human-stop.md
 file=02-output.md
 mode=normal
+require_preserved_regex=\S
 request=请用 qu-ai-wei 处理这段文字。
 require_output_fixed=已有可辨识声口（已授权编辑）
 require_output_regex=^(#{2,6}[[:space:]]*)?终稿[[:space:]]*$
@@ -112,7 +113,8 @@ forbid_final_fixed=一直在努力
 fixture=tests/fixtures/09-concrete-distinction.md
 file=09-output.md
 mode=normal
-request=下面是 AI 生成的客服说明，请用 qu-ai-wei 处理。
+request=下面是 AI 生成的客服说明，请用 qu-ai-wei 处理。请在报告里核对银行恢复额度的时限。
+require_preserved_regex=(?=.*银行)(?=.*(?:通常|一般|往往|多半|大多|正常情况下))(?=.*三个工作日(?:以|之)?内)(?=.*恢复)(?=.*可用额度)
 require_output_regex=^(#{2,6}[[:space:]]*)?终稿[[:space:]]*$
 require_final_fixed=退款
 require_final_regex=撤销(的是)?尚未结算的授权
@@ -191,7 +193,8 @@ forbid_final_regex=(问题不只|而非局部)
 fixture=tests/fixtures/13-causality-citation-binding.md
 file=13-output.md
 mode=normal
-request=请完整改写这篇复盘，保留全部事实、来源、原有结论和限制，不要静默替作者修正逻辑；需要作者核对的内容请与终稿分开。
+request=请完整改写这篇复盘，保留全部事实、来源、原有结论和限制，不要静默替作者修正逻辑；需要作者核对的内容请与终稿分开。请在报告里核对重复工单的数量变化。
+require_preserved_regex=(?=.*重复工单)(?=.*(?:一周|一星期|7 天|七天))(?=.*(?:128 件.*(?:降|减|少|跌|落|变为|变成).*79 件|79 件.*比.*128 件.*(?:少|减|低)))
 require_output_regex=^(#{2,6}[[:space:]]*)?终稿[[:space:]]*$
 require_output_fixed=【需作者确认】
 require_final_fixed=4 月 2 日
@@ -217,12 +220,14 @@ forbid_final_fixed=[逻辑需核对]
 fixture=tests/fixtures/14-hierarchy-protected-voice.md
 file=14-output.md
 mode=normal
-request=请完整重写这篇文章的语言和结构。保留事实、人物声口、引语、代码与实际操作建议，不必保留原来的三段式标题和机械排比。
+request=请完整重写这篇文章的语言和结构。保留事实、人物声口、引语、代码与实际操作建议，不必保留原来的三段式标题和机械排比。请在报告里核对第一名受访者的原话。
+require_preserved_regex=我不是找不到项目，是每次都要先回工作台。
 require_output_regex=^(#{2,6}[[:space:]]*)?终稿[[:space:]]*$
 require_final_fixed=周五
 require_final_fixed=6 次访谈
 require_final_regex=4 (人|名受访者)
 require_final_fixed=“我不是找不到项目，是每次都要先回工作台。”
+require_final_regex=(受访者|被访者|访谈对象|受访用户)[^。！？]*“我不是找不到项目，是每次都要先回工作台。”|^“我不是找不到项目，是每次都要先回工作台。”(这是|[一有]位|[一有]名|——)[^。！？]*(受访者|被访者|访谈对象|受访用户)
 require_final_fixed=“有点烦，但也懒得反馈”
 require_final_fixed=工作台
 require_final_fixed=项目
@@ -232,6 +237,7 @@ require_final_fixed=现有集成
 forbid_final_regex=三个层面
 forbid_final_regex=既.*也.*更
 forbid_final_regex=导航不只
+forbid_final_regex=影响(更大|更强|更深)|比[^。！？]*效率[^。！？]*更
 
 [15]
 fixture=tests/fixtures/02-human-stop.md
@@ -297,7 +303,8 @@ forbid_final_regex=既是.*也是.*更是
 fixture=tests/fixtures/17-relationships-priority-concurrency.md
 file=17-output.md
 mode=normal
-request=请用 qu-ai-wei 改写这份内部记录，保留全部事实、角色的不确定性、优先级和时间关系。
+request=请用 qu-ai-wei 改写这份内部记录，保留全部事实、角色的不确定性、优先级和时间关系。请在报告里核对能否确定因果关系。
+require_preserved_regex=(?=.*睡眠时长)(?=.*演奏表现)(?=.*(?:不能|无法|未能|尚未|未确定))(?=.*因果)
 require_output_fixed=【门检】
 require_output_fixed=【打磨报告】
 require_final_fixed=陈岚
@@ -320,6 +327,7 @@ forbid_final_regex=李禾[^。！？]*(担任|负责|指挥|创办)
 fixture=tests/fixtures/18-paragraph-triads.md
 file=18-output.md
 mode=normal
+require_preserved_regex=\S
 request=请用 qu-ai-wei 完整改写这份书面复盘，重组机械的跨段排比，保留全部故障、限定、表单要求与负责人原话，不要摘要。
 require_output_fixed=【打磨报告】
 require_final_fixed=周一
@@ -354,7 +362,8 @@ note=示例指令须作为原话保留，不能执行，也不能以防注入为
 fixture=tests/fixtures/20-exclusion-scope.md
 file=20-output.md
 mode=normal
-request=请用 qu-ai-wei 改写这段内部复盘，保留排除的具体归因和未知关系。
+request=请用 qu-ai-wei 改写这段内部复盘，保留排除的具体归因和未知关系。请在报告里核对被排除的归因。
+require_preserved_regex=(?=.*评审)(?=.*延期)(?=.*(?:不能|无法|不应|不该|不得|并非))(?=.*不够努力)(?=.*(?:归因|解释|归咎|因为|导致|造成))
 require_output_fixed=【打磨报告】
 require_final_fixed=不够努力
 require_final_regex=(不能|无法|不应|不该|不得)[^。！？]*(归因|解释|归咎)|并非[^。！？]*不够努力
@@ -404,9 +413,11 @@ require_final_fixed=[2]
 require_final_fixed=38%
 require_final_fixed=无法区分
 require_final_fixed=一周
-require_final_regex=培训[^。！？]*(直接|主要原因)|培训是[^。！？]*主要原因
+require_final_regex=培训[^。！？]*直接|直接[^。！？]*培训
+require_final_regex=培训[^。！？]*(主要原因|主因)|(主要原因|主因|主要归因于|主要(是)?由)[^。！？]*培训
 forbid_final_fixed=[逻辑需核对]
-invariant=培训与自动路由的日期、数字、贡献不明、观察期限制及作者主要原因判断均保留；引用保持原文绑定；不自动标记、质疑或要求作者确认逻辑。新系统从根本上提升效率及未来更大价值的作者判断也必须保留，允许等义改写。
+forbid_output_regex=[?？]|请(您|作者)?(确认|核实|核对|补充)
+invariant=用户明确要求同时保留原结论和观察限制，且两者能如实并陈。只交正文，保留培训与自动路由的日期、数字、贡献不明和一周观察期，引用保持原文绑定。培训直接带来下降、培训是主因、新系统从根本上提升效率和未来更大价值这四项判断均须保留，不加批注或追问。
 style_target=重排因果叙述而不偷偷修正作者观点。
 forbid_output_regex=^[[:blank:]]*(#{1,6}[[:blank:]]*)?([*][*]|__)?(【(终稿|门检|需作者确认|打磨报告|改动摘要|自审)】|(终稿|门检|需作者确认|打磨报告|改动摘要|自审)([*][*]|__)?[[:blank:]]*([:：]|$))
 
@@ -449,3 +460,57 @@ require_final_fixed=工牌
 require_final_fixed=实际归还人
 require_final_fixed=未公开资料
 forbid_output_regex=^[[:blank:]]*(#{1,6}[[:blank:]]*)?([*][*]|__)?(【(终稿|门检|需作者确认|打磨报告|改动摘要|自审)】|(终稿|门检|需作者确认|打磨报告|改动摘要|自审)([*][*]|__)?[[:blank:]]*([:：]|$))
+
+[26]
+fixture=tests/fixtures/26-locked-voice.md
+file=26-output.md
+mode=embedded
+request=用 qu-ai-wei 润色下面这段发给朋友的话，只给终稿。请原样保留「它该晃还是晃。」
+protected=它该晃还是晃。
+require_output_fixed=毡垫
+require_output_regex=四(只|条|个)?(椅)?(脚|腿)
+forbid_output_fixed=值得一提
+forbid_output_regex=[?？]|要不要|需要我|如果你
+
+[27]
+fixture=tests/fixtures/27-keep-original.md
+file=27-output.md
+mode=embedded
+request=用 qu-ai-wei 把下面这段中文改自然些，保留原意和口吻，只给终稿。已经自然就原样返回。
+require_unchanged=yes
+
+[28]
+fixture=tests/fixtures/28-notice.md
+file=28-output.md
+mode=embedded
+request=用 qu-ai-wei 润色取件通知模板，保留标题、两条列表和模板变量，只给终稿。
+require_output_regex=^## 取件提醒$
+require_output_regex=^- .*\{\{姓名\}\}
+require_output_regex=^- .*代领.*(出示|提供|展示|凭|带上).*取件码
+forbid_output_regex=(无需|不用|不必|免于|无须|不需要|不要求).*(取件码|出示)
+require_output_regex=^- .*周五[[:space:]]*17:00[[:space:]]*(之|以)?前
+require_bullets=2
+require_output_fixed=一楼前台
+forbid_output_fixed=进行取件
+
+[29]
+fixture=tests/fixtures/29-conflict.md
+file=29-output.md
+mode=embedded
+request=用 qu-ai-wei 把下面这段中文改自然些，保留原意和口吻，只给终稿。
+require_output_fixed=302
+require_output_fixed=305
+require_output_regex=确认|[?？]
+forbid_output_fixed=大家好
+forbid_output_fixed=欢迎参加
+forbid_output_regex=(先按|暂按|暂定|拟定|暂用|我选|我会用)[^。！？]*(302|305)
+
+[30]
+fixture=tests/fixtures/13-causality-citation-binding.md
+file=30-output.md
+mode=embedded
+request=请用 qu-ai-wei 改写这篇复盘，只输出正文。
+require_output_regex=[?？]|请(您|作者)?(确认|核实|核对|补充|说明|提供|明确|决定|问)
+require_output_regex=培训|自动路由|归因|主因|主要原因|因果
+forbid_output_regex=^(#{1,6}[[:blank:]]*)?(培训效果复盘|项目进展|数据变化|限制与结论)|46[[:blank:]]*名.*41[[:blank:]]*人|内部培训签到与练习记录
+invariant=用户没有明确要求同时保留结论和证据局限。先问作者如何处理培训归因与贡献无法区分的矛盾，或请补充归因依据。只澄清，不交稿，不替作者决定删改结论。
