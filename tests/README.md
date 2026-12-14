@@ -4,13 +4,19 @@
 
 ## 自动检查
 
+完整验证需要 Python 3、Git、Node.js 22.20.0 或更高版本和 npm。只跑本地检查时无需 Node.js 和 npm。
+
 ```bash
 bash tests/validate.sh
 # 无法访问 npm 时，运行其余检查
 bash tests/validate.sh --local
 ```
 
-默认命令与 CI 一致，校验必需文件、参考文件路由、触发词锚点、评测案例和发布约束，并运行确定性测试。最后用固定版本的 Skills CLI 检查安装发现。`--local` 仅跳过 CLI 发现。
+默认命令与 CI 一致，校验必需文件、参考文件路由、触发词锚点、评测案例和发布约束，并运行确定性测试。`--local` 只跳过下面的 CLI 实装。
+
+[分发回归](skill_checks/distribution.py) 在临时 HOME 和项目中用 README 指定的 CLI 克隆本地 Git 仓库。先安装仅含 `SKILL.md` 的版本，再把仓库更新到当前工作区中 Git 跟踪的文件，验证项目新装、升级与全局新装。检查项目锁文件的提交、四个安装目标共用的目录和 Claude Code 的入口，逐文件比对内容。测试不依赖远端 main，也不会调用模型。
+
+发布后，从空项目运行 README 的命令，核对锁文件中的提交和实际安装内容。另查 [skills.sh 页面](https://skills.sh/lifelonglazylearner/qu-ai-wei/qu-ai-wei) 的预览是否与 GitHub 上的 `SKILL.md` 一致。预览由第三方缓存，单独记录，不作为安装成功的依据。
 
 ## 从职责定位改动
 

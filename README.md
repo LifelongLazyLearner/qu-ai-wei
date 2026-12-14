@@ -153,15 +153,41 @@ qu-ai-wei 帮你把生硬的简体中文改得自然些，尽量保留原意和�
 
 ## 30 秒上手
 
-想让助手每次改稿都按同一套规则检查全文的数字、引用和前后关系，可以安装 qu-ai-wei。电脑上已有 Node.js、npm 和[支持的工具](#支持的工具)时，在终端运行
+想让助手每次改稿都按同一套规则检查全文的数字、引用和前后关系，可以安装 qu-ai-wei。准备好 Node.js 22.20.0 或更高版本、npm、Git 和[支持的工具](#支持的工具)后，在项目目录运行
 
 ```bash
-npx skills add https://github.com/LifelongLazyLearner/qu-ai-wei
+npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 ```
 
-上面的命令安装仓库默认分支的内容，可能包含尚未正式发布的改动。要复现某个版本，可从 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 下载对应版本的源码。
+`1.10.1` 是安装工具的版本。上面的命令从 GitHub 安装 `main` 分支，可能包含尚未发布的改动。
 
 安装后，新建会话或按工具要求重新加载技能，再用[上面的改稿指令](#拿自己的稿子试)。
+
+<details>
+<summary>升级、指定版本或修复缺文件的安装</summary>
+
+**升级到 main**　回到原项目，重新运行上面的命令，选择和上次相同的工具。全局安装加 `-g`。如果改过技能文件，先备份。锁定旧标签时，单独运行 `skills update` 会保留旧版。
+
+**安装指定版本**　以下命令安装 v0.10.0。其他版本可把网址末尾的标签换成 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 里的对应标签。
+
+```bash
+npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei/tree/v0.10.0
+```
+
+**检查是否装全**　skills.sh 的预览可能滞后。打开安装时显示的 `qu-ai-wei` 目录，对照 [GitHub 源码](https://github.com/LifelongLazyLearner/qu-ai-wei)。除 `SKILL.md` 和 `VERSION` 外，还要有 `references/` 里的 6 份文件和 `agents/openai.yaml`。旧版 CLI 只装了 `SKILL.md` 时，按上面的方法重装。
+
+**用 Codex 自带安装器时**　可以直接告诉 Codex「请用 skill-installer 从 `LifelongLazyLearner/qu-ai-wei` 安装，参数用 `--path . --name qu-ai-wei --ref refs/tags/v0.10.0 --method download`，装好后核对参考文件」。
+
+如果已安装的目录里只有顶层文件和隐藏的 `.git` 目录，可在 macOS 或 Linux 上运行下面的命令，补齐当前版本缺失的文件。
+
+```bash
+skill="${CODEX_HOME:-$HOME/.codex}/skills/qu-ai-wei"
+test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
+```
+
+重新加载技能后再使用。如果目录里没有 `.git`，可从 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 下载 ZIP，备份原目录后，用解压出的完整目录替换它，保留目录名 `qu-ai-wei`。
+
+</details>
 
 [怎么工作](#怎么工作) · [常见模式](#常见的中文-ai-味) · [使用边界](#使用边界) · [更多改稿案例](./references/examples.md)
 
@@ -233,7 +259,7 @@ qu-ai-wei 使用开放的 Agent Skills 格式。Codex、Claude Code、Kimi Code 
 需要明确安装目标时，可以运行：
 
 ```bash
-npx skills add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex -a claude-code -a kimi-code-cli
+npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex -a claude-code -a kimi-code-cli
 ```
 
 ## 使用边界
