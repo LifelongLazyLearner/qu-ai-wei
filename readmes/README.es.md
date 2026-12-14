@@ -22,16 +22,18 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 
 La versión 1.10.1 corresponde al instalador. El comando instala la rama `main` de GitHub. Para actualizar o reparar una instalación incompleta, guarda una copia de tus cambios y repite el comando en el proyecto original con las mismas herramientas. Añade `-g` para una instalación global.
 
-Para elegir una [versión](https://github.com/LifelongLazyLearner/qu-ai-wei/releases), añade al final de la URL la etiqueta deseada, por ejemplo `/tree/v0.10.0`. Al actualizar se conserva la etiqueta fijada. La vista previa de skills.sh puede estar desactualizada. Comprueba que estén `SKILL.md`, `VERSION`, los seis archivos de `references/` y `agents/openai.yaml`. Si el instalador de Codex omitió los subdirectorios, usa el ZIP completo de la versión.
+Para elegir una [versión](https://github.com/LifelongLazyLearner/qu-ai-wei/releases), añade al final de la URL la etiqueta deseada, por ejemplo `/tree/v0.10.1`. Al actualizar se conserva la etiqueta fijada. La vista previa de skills.sh puede estar desactualizada. Comprueba que estén `SKILL.md`, `VERSION`, los seis archivos de `references/` y `agents/openai.yaml`. Si el instalador de Codex omitió los subdirectorios, usa el ZIP completo de la versión.
 
 ## Uso
+
+Antes de pegar o subir un texto, elimina los datos privados en tu dispositivo y sustituye las contraseñas, claves de API y tokens de sesión por `[REDACTED]`. Si automatizas el proceso, hazlo antes de llamar al modelo. Cuando el asistente se detiene, el modelo ya ha recibido el texto. Revoca o cambia cualquier credencial enviada por error.
 
 Después de instalarlo, inicia una sesión nueva o vuelve a cargar los skills según las instrucciones de tu herramienta. A continuación, escribe:
 
 ```text
 Usa qu-ai-wei para que este texto en chino simplificado suene natural. Conserva el sentido y la voz. Devuelve solo el texto final.
 
-[pega aquí un texto en chino simplificado]
+[pega el texto en chino simplificado sin datos privados ni credenciales]
 ```
 
 Si se puede editar el texto sin riesgos, esta solicitud devuelve solo la versión final. Omite la última frase para usar el modo normal. En el modo normal, qu-ai-wei comprueba la autorización y el contenido protegido, y después entrega la versión final con un informe breve. Una petición explícita de reescritura, edición, pulido, eliminación del tono de IA o uso de este skill autoriza a editar incluso un texto humano. Solo se detiene ante una voz humana cuando se proporciona texto sin ninguna instrucción de edición. Si el original ya es natural, no fuerza cambios.
@@ -43,7 +45,7 @@ Si qu-ai-wei forma parte de un flujo de trabajo más amplio, solicita el embedde
 ```text
 Usa qu-ai-wei para revisar la siguiente descripción de un PR y devuelve únicamente el texto final:
 
-[pega aquí un texto en chino simplificado]
+[pega el texto en chino simplificado sin datos privados ni credenciales]
 ```
 
 El embedded mode ejecuta las mismas comprobaciones internas. Solo devuelve el texto final cuando puede revisarlo de forma segura; si falta autorización o contexto, conserva el texto, pregunta o explica el bloqueo. No concede permiso para escribir archivos, hacer commits, publicar ni enviar contenido.

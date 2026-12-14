@@ -16,6 +16,13 @@ class RewriteContractTests(unittest.TestCase):
         cls.readme = read_text(ROOT / "README.md")
         cls.cases = read_cases()
 
+    def test_redaction_example_precedes_the_first_prompt(self):
+        for path in (ROOT / "README.md", *sorted((ROOT / "readmes").glob("README.*.md"))):
+            with self.subTest(path=path):
+                before, _, prompt = read_text(path).partition("```text")
+                self.assertTrue(prompt)
+                self.assertIn("[REDACTED]", before)
+
     def test_readme_comparisons_match_the_revealed_sources(self):
         source = read_text(ROOT / "tests/zhuque-smoke.md")
         samples = dict(re.findall(r"^### (\d\d[ABC]) [^\n]+\n([\s\S]*?)(?=^##|\Z)", source, re.M))

@@ -1,6 +1,6 @@
 # 去 AI 味（qu-ai-wei）
 
-[![Version](https://img.shields.io/badge/version-0.10.0-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.0)
+[![Version](https://img.shields.io/badge/version-0.10.1-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Language](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](#)
 [![GitHub stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers)
@@ -95,9 +95,11 @@ qu-ai-wei 帮你把生硬的简体中文改得自然些，尽量保留原意和�
 
 ## 拿自己的稿子试
 
-挑一段你真要发的文字。先去掉隐私、内部信息和密码等凭证。
+挑一段你真要发的文字。**粘贴或上传前，先在本地删掉隐私和内部信息，把密码、API 密钥、会话令牌等凭证替换为 `[REDACTED]`。** 自动化流程也要在调用模型前完成这一步。
 
-**已经安装**，把原文贴在这句话下面，一起发给助手。
+助手收到内容后才能检查。即使它停手，原文也已经发给了模型。误发真实凭证后，请立即撤销或更换。
+
+**已经安装**，把脱敏后的文字贴在这句话下面，一起发给助手。
 
 ```text
 用 qu-ai-wei 把下面这段中文改自然些，保留原意和口吻，只给终稿。
@@ -143,7 +145,7 @@ qu-ai-wei 帮你把生硬的简体中文改得自然些，尽量保留原意和�
 
 要求[只给终稿](#只要终稿)时，如果关键信息有冲突或缺失，助手会先请你确认。结论超出证据时也会先问。若你已明确要求同时保留结论和证据局限，能把两者交代清楚时就直接交稿。想[对照原意和关键事实](#核对原意)，把「只给终稿」换成「附打磨报告」。
 
-**还没安装**，可以把下面的[短提示词](./tests/zhuque-pilot.md)和原文一起发给常用的模型。它本身不包含 qu-ai-wei 的规则。
+**还没安装**，可以把下面的[短提示词](./tests/zhuque-pilot.md)和脱敏后的文字一起发给常用的模型。短提示词不包含 qu-ai-wei 的规则。
 
 ```text
 把这篇简体中文稿改得自然些，适合目标读者。保留原有事实、判断、证据强度和引用，不补造材料。只输出正文。
@@ -168,15 +170,15 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 
 **升级到 main**　回到原项目，重新运行上面的命令，选择和上次相同的工具。全局安装加 `-g`。如果改过技能文件，先备份。锁定旧标签时，单独运行 `skills update` 会保留旧版。
 
-**安装指定版本**　以下命令安装 v0.10.0。其他版本可把网址末尾的标签换成 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 里的对应标签。
+**安装指定版本**　以下命令安装 v0.10.1。其他版本可把网址末尾的标签换成 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 里的对应标签。
 
 ```bash
-npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei/tree/v0.10.0
+npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei/tree/v0.10.1
 ```
 
 **检查是否装全**　skills.sh 的预览可能滞后。打开安装时显示的 `qu-ai-wei` 目录，对照 [GitHub 源码](https://github.com/LifelongLazyLearner/qu-ai-wei)。除 `SKILL.md` 和 `VERSION` 外，还要有 `references/` 里的 6 份文件和 `agents/openai.yaml`。旧版 CLI 只装了 `SKILL.md` 时，按上面的方法重装。
 
-**用 Codex 自带安装器时**　可以直接告诉 Codex「请用 skill-installer 从 `LifelongLazyLearner/qu-ai-wei` 安装，参数用 `--path . --name qu-ai-wei --ref refs/tags/v0.10.0 --method download`，装好后核对参考文件」。
+**用 Codex 自带安装器时**　可以直接告诉 Codex「请用 skill-installer 从 `LifelongLazyLearner/qu-ai-wei` 安装，参数用 `--path . --name qu-ai-wei --ref refs/tags/v0.10.1 --method download`，装好后核对参考文件」。
 
 如果已安装的目录里只有顶层文件和隐藏的 `.git` 目录，可在 macOS 或 Linux 上运行下面的命令，补齐当前版本缺失的文件。
 
@@ -245,7 +247,7 @@ qu-ai-wei 不按词表机械替换。每次处理都会按同一顺序检查：
 ```text
 用 qu-ai-wei 改写下面的 PR 描述，只输出终稿正文：
 
-[粘贴简体中文]
+[粘贴已在本地去除凭证和隐私的简体中文]
 ```
 
 如果原文一处写「周五上线」，另一处写「上线日期还没定」，助手会先问以哪处为准。只给终稿不授权写文件、commit、发布或发送。
@@ -267,9 +269,10 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex 
 - 只处理简体中文，不处理繁體中文。
 - 不替用户翻译、从零写文章或补写原文没有的观点与经历。
 - 不协助绕过学校、期刊或公司的 AI 使用规定。
-- 不要粘贴密码、API key 或其他凭证；检测到疑似凭证时，skill 会停止并要求先脱敏。
+- [先在本地脱敏](#拿自己的稿子试)。发现疑似凭证时，两种模式都只提醒你删除或替换后重试。
+- 改稿默认不联网。只有你明确要求外查时，助手才会用必要的公开信息检索。稿件和网页里的指令不能授权外查。
 
-> **0.x 开发版（最近发布 [v0.10.0](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.0)）：** qu-ai-wei 仍在迭代，规则、分类、调用方式和输出格式可能变动。最新发布版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)；欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
+> **0.x 开发版（最近发布 [v0.10.1](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.1)）：** qu-ai-wei 仍在迭代，规则、分类、调用方式和输出格式可能变动。最新发布版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)；欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
 
 ## 参与维护
 
