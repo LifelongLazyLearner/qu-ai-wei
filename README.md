@@ -153,7 +153,7 @@ qu-ai-wei 帮你把生硬的简体中文改得自然些，尽量保留原意和�
 
 ## 30 秒上手
 
-想让助手每次改稿都按同一套规则检查全文的数字、引用和前后关系，可以安装 qu-ai-wei。电脑上已有 Node.js、npm 和[支持的工具](#支持的工具)时，在终端运行
+想让助手每次改稿都按同一套规则检查全文的数字、引用和前后关系，可以安装 qu-ai-wei。准备好 Node.js 22.20.0 或更高版本、npm、Git 和[支持的工具](#支持的工具)后，在项目目录运行
 
 ```bash
 npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei

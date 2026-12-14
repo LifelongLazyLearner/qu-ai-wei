@@ -14,7 +14,7 @@ El README está disponible en varios idiomas, pero el skill edita textos cuyo id
 
 ## Instalación
 
-Con Node.js y npm instalados, ejecuta:
+Instala Node.js 22.20.0 o posterior, npm y Git. Ejecuta este comando en el directorio del proyecto.
 
 ```bash
 npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei

@@ -14,7 +14,7 @@ README は複数の言語で読めますが、skill が編集するのは簡体�
 
 ## インストール
 
-Node.js と npm がある環境で、次を実行します。
+Node.js 22.20.0 以降、npm、Git をインストールし、プロジェクトのディレクトリで次のコマンドを実行します。
 
 ```bash
 npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei

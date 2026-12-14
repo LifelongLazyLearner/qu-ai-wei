@@ -14,7 +14,7 @@ This README is available in several languages, but the skill itself edits prose 
 
 ## Install
 
-With Node.js and npm installed, run:
+With Node.js 22.20.0 or later, npm and Git installed, run this command in your project directory.
 
 ```bash
 npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei

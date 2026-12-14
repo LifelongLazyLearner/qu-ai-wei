@@ -14,7 +14,7 @@ README는 여러 언어로 제공되지만, skill 자체는 본문이 간체 중
 
 ## 설치
 
-Node.js와 npm이 설치된 환경에서 다음 명령을 실행합니다.
+Node.js 22.20.0 이상과 npm, Git을 설치한 뒤 프로젝트 폴더에서 다음 명령을 실행하세요.
 
 ```bash
 npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei

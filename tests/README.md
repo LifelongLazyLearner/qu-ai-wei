@@ -4,6 +4,8 @@
 
 ## 自动检查
 
+完整验证需要 Python 3、Git、Node.js 22.20.0 或更高版本和 npm。只跑本地检查时无需 Node.js 和 npm。
+
 ```bash
 bash tests/validate.sh
 # 无法访问 npm 时，运行其余检查
