@@ -26,12 +26,14 @@ For a specific [release](https://github.com/LifelongLazyLearner/qu-ai-wei/releas
 
 ## Use
 
+Before pasting or uploading a draft, remove private details locally and replace passwords, API keys and session tokens with `[REDACTED]`. In automated workflows, do this before calling the model. A refusal comes after the model receives the input. Revoke or rotate any credential sent by mistake.
+
 After installation, start a new session or reload skills as required by your tool, then ask:
 
 ```text
 Use qu-ai-wei to edit the following Simplified Chinese text naturally. Preserve the meaning and voice. Return only the final text.
 
-[paste Simplified Chinese text]
+[paste the Simplified Chinese draft with private details and credentials removed]
 ```
 
 This request returns just the text when safe. Omit “Return only the final text” for normal mode. In normal mode, qu-ai-wei checks editing authority and protected content, then returns a final version with a short polishing report. An explicit request to rewrite, edit, polish, humanize, or use this skill authorizes editing even when the text is human-written. It leaves the text alone when the request does not authorize editing. An authorized edit can still keep wording that already reads naturally.
@@ -43,7 +45,7 @@ When qu-ai-wei is one step inside a larger workflow, request embedded mode:
 ```text
 Use qu-ai-wei to revise the following PR description. Return only the final text:
 
-[paste Simplified Chinese text]
+[paste the Simplified Chinese draft with private details and credentials removed]
 ```
 
 Embedded mode runs the same checks. When a safe revision is possible, it exposes only the final text; when authority or necessary context is missing, it returns the source unchanged, asks a question, or reports the block. It does not grant permission to write files, commit, publish, or send anything.

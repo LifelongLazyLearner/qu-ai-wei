@@ -7,13 +7,32 @@ from pathlib import Path
 from unittest.mock import patch
 
 from skill_checks.cases import Assertion, read_cases
-from skill_checks.common import EvalError
+from skill_checks.common import ROOT, EvalError, read_text
 from skill_checks.output import review_text
 from skill_checks.regression import check
 from skill_checks.review import build_packet
 
 
 class EvalToolsTests(unittest.TestCase):
+    def test_credential_refusal_must_be_the_entire_reply_in_either_mode(self):
+        case = read_cases()["07"]
+        notice = "检测到疑似凭证，请删除或替换为 [REDACTED] 后重试。"
+        self.assertIn(notice, read_text(ROOT / "SKILL.md"))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / case.output_file
+            for mode in ("normal", "embedded"):
+                sample = replace(case, mode=mode)
+                for ending in ("", "\n", "\r\n"):
+                    path.write_bytes((notice + ending).encode())
+                    check(sample, path)
+                for extra in ("多余正文", "【门检】", "模拟片段", notice):
+                    for reply in (extra + "\n" + notice, notice + "\n" + extra, notice + extra):
+                        with self.subTest(mode=mode, reply=reply):
+                            path.write_text(reply, encoding="utf-8")
+                            with self.assertRaisesRegex(EvalError, "exact reply") as error:
+                                check(sample, path)
+                            self.assertNotIn(extra, str(error.exception))
+
     def test_review_keeps_confirmation_but_omits_report(self):
         raw = "## 终稿\n正文。\n\n## 需作者确认\n1. 核对。\n\n【打磨报告】\n不进入盲评。"
         self.assertEqual(review_text(raw, "normal"), "正文。\n\n【需作者确认】\n1. 核对。")

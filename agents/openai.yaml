@@ -1,4 +1,4 @@
 interface:
   display_name: "去 AI 味"
-  short_description: "把简体中文改得自然些，保留事实和你的口吻"
+  short_description: "简体中文润色。粘贴前先删密码和密钥"
   default_prompt: "用 $qu-ai-wei 把下面这段中文改自然些，保留原意和口吻，只给终稿。"

@@ -11,7 +11,7 @@ from .manifests import read_sections
 EXTRA_KEYS = {"require_preserved_regex", "require_unchanged", "require_bullets"}
 MANIFEST = ROOT / "tests/eval-manifest.txt"
 # Preserve the historical order in which the run checker reports failures.
-CHECK_KEYS = tuple(
+CHECK_KEYS = ("require_output_exact",) + tuple(
     f"{action}_{scope}_{kind}"
     for scope in ("output", "final", "editable")
     for kind in ("fixed", "regex")

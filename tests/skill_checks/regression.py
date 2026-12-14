@@ -44,6 +44,11 @@ def check(case: Case, output: Path) -> None:
     raw = read_text(output)
     scopes = {"output": raw}
     for assertion in case.assertions:
+        if assertion.key == "require_output_exact":
+            # A capture may add one line ending. Never echo a rejected reply.
+            if raw not in (assertion.value, assertion.value + "\n", assertion.value + "\r\n"):
+                raise EvalError(f"{case.id}: expected only the exact reply")
+            continue
         action, scope, kind = assertion.key.split("_")
         if scope not in scopes:
             scopes.update(final_scopes(case, scopes["output"]))
