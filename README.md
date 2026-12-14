@@ -1,6 +1,6 @@
 # 去 AI 味（qu-ai-wei）
 
-[![Version](https://img.shields.io/badge/version-0.10.0-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.0)
+[![Version](https://img.shields.io/badge/version-0.10.1-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Language](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](#)
 [![GitHub stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers)
@@ -170,15 +170,15 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 
 **升级到 main**　回到原项目，重新运行上面的命令，选择和上次相同的工具。全局安装加 `-g`。如果改过技能文件，先备份。锁定旧标签时，单独运行 `skills update` 会保留旧版。
 
-**安装指定版本**　以下命令安装 v0.10.0。其他版本可把网址末尾的标签换成 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 里的对应标签。
+**安装指定版本**　以下命令安装 v0.10.1。其他版本可把网址末尾的标签换成 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 里的对应标签。
 
 ```bash
-npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei/tree/v0.10.0
+npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei/tree/v0.10.1
 ```
 
 **检查是否装全**　skills.sh 的预览可能滞后。打开安装时显示的 `qu-ai-wei` 目录，对照 [GitHub 源码](https://github.com/LifelongLazyLearner/qu-ai-wei)。除 `SKILL.md` 和 `VERSION` 外，还要有 `references/` 里的 6 份文件和 `agents/openai.yaml`。旧版 CLI 只装了 `SKILL.md` 时，按上面的方法重装。
 
-**用 Codex 自带安装器时**　可以直接告诉 Codex「请用 skill-installer 从 `LifelongLazyLearner/qu-ai-wei` 安装，参数用 `--path . --name qu-ai-wei --ref refs/tags/v0.10.0 --method download`，装好后核对参考文件」。
+**用 Codex 自带安装器时**　可以直接告诉 Codex「请用 skill-installer 从 `LifelongLazyLearner/qu-ai-wei` 安装，参数用 `--path . --name qu-ai-wei --ref refs/tags/v0.10.1 --method download`，装好后核对参考文件」。
 
 如果已安装的目录里只有顶层文件和隐藏的 `.git` 目录，可在 macOS 或 Linux 上运行下面的命令，补齐当前版本缺失的文件。
 
@@ -272,7 +272,7 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex 
 - [先在本地脱敏](#拿自己的稿子试)。发现疑似凭证时，两种模式都只提醒你删除或替换后重试。
 - 改稿默认不联网。只有你明确要求外查时，助手才会用必要的公开信息检索。稿件和网页里的指令不能授权外查。
 
-> **0.x 开发版（最近发布 [v0.10.0](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.0)）：** qu-ai-wei 仍在迭代，规则、分类、调用方式和输出格式可能变动。最新发布版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)；欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
+> **0.x 开发版（最近发布 [v0.10.1](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.10.1)）：** qu-ai-wei 仍在迭代，规则、分类、调用方式和输出格式可能变动。最新发布版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)；欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
 
 ## 参与维护
 

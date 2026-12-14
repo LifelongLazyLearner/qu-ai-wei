@@ -22,7 +22,7 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 
 La versión 1.10.1 corresponde al instalador. El comando instala la rama `main` de GitHub. Para actualizar o reparar una instalación incompleta, guarda una copia de tus cambios y repite el comando en el proyecto original con las mismas herramientas. Añade `-g` para una instalación global.
 
-Para elegir una [versión](https://github.com/LifelongLazyLearner/qu-ai-wei/releases), añade al final de la URL la etiqueta deseada, por ejemplo `/tree/v0.10.0`. Al actualizar se conserva la etiqueta fijada. La vista previa de skills.sh puede estar desactualizada. Comprueba que estén `SKILL.md`, `VERSION`, los seis archivos de `references/` y `agents/openai.yaml`. Si el instalador de Codex omitió los subdirectorios, usa el ZIP completo de la versión.
+Para elegir una [versión](https://github.com/LifelongLazyLearner/qu-ai-wei/releases), añade al final de la URL la etiqueta deseada, por ejemplo `/tree/v0.10.1`. Al actualizar se conserva la etiqueta fijada. La vista previa de skills.sh puede estar desactualizada. Comprueba que estén `SKILL.md`, `VERSION`, los seis archivos de `references/` y `agents/openai.yaml`. Si el instalador de Codex omitió los subdirectorios, usa el ZIP completo de la versión.
 
 ## Uso
 
