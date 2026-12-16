@@ -35,7 +35,7 @@ def final_scopes(case: Case, raw: str) -> dict[str, str]:
         # Find spans in the original text so overlapping protected strings stay masked.
         for match in re.finditer(re.escape(literal), final):
             editable[match.start():match.end()] = "\ufffc" * len(literal)
-    return {"final": final, "editable": "".join(editable)}
+    return {"final": final, "editable": "".join(editable), "heading": final.lstrip().partition("\n")[0]}
 
 
 def check(case: Case, output: Path) -> None:

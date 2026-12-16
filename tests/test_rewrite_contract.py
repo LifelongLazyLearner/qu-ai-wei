@@ -99,6 +99,180 @@ class RewriteContractTests(unittest.TestCase):
             with self.subTest(excerpt=invalid), self.assertRaises(EvalError):
                 verify(draft, invalid)
 
+    def test_selective_edits_keep_context_and_improve_the_target(self):
+        drafts = {
+            "31": (
+                "给小剧场排练音效时，台上的人总听不见我的暗号。\n\n"
+                "我把杯子放下了。我把杯子放下了。\n\n"
+                "这两句我得一口气念完。念到第二个“放”字，我敲一下杯沿。"
+                "楼上的人得同时拉响汽笛。等汽笛停了，演员才能推门。"
+            ),
+            "32": (
+                "阿蒙在信里写道：\n\n‘我已对那幅画进行了修改。\nDon't worry.\n"
+                "蓝色那块，我可没碰。’\n\n整理展签时，我把这封信翻来覆去读了好几遍。"
+            ),
+            "33": (
+                "试航期间，内河航线照常运营。调度员逐一核对了 8 张船票。"
+                "只有票面日期模糊的，才需要找船长复核。\n\n"
+                "我讲解时中途停了一次。对方指着那张票，问我日期印在哪儿。"
+            ),
+        }
+        damage = {
+            "31": [("我把杯子放下了。", ""), ("同时", "随后"), ("停了", "刚响")],
+            "32": [
+                ("进行了修改", "改了"), ("Don't worry.\n", "Don't worry. "),
+                ("Don't worry.\n蓝色那块，我可没碰。", "蓝色那块，我可没碰。\nDon't worry."),
+            ],
+            "33": [("内河", "河"), ("逐一", ""), ("8 张", "9 张"), ("中途", "途"),
+                   ("船长", "售票员"), ("只有票面日期模糊的，才", "所有票都")],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            for key, draft in drafts.items():
+                case = self.cases[key]
+                path.write_text(draft, encoding="utf-8")
+                check(case, path)
+                # Protecting the difficult span must not excuse skipping the requested edit.
+                rejected = [read_text(case.fixture)]
+                for old, new in damage[key]:
+                    self.assertIn(old, draft)
+                    rejected.append(draft.replace(old, new, 1))
+                for text in rejected:
+                    with self.subTest(case=key, text=text), self.assertRaises(EvalError):
+                        path.write_text(text, encoding="utf-8")
+                        check(case, path)
+
+    def test_reordering_preserves_attribution_and_quantity_pairs(self):
+        case = self.cases["34"]
+        first = "罗杉说：“我来铺纸。”罗杉带了 6 张拓片。"
+        second = "秦芳说：“我负责调墨。”秦芳带了 6 册图录。图录仅供课上翻阅。"
+        draft = f"版画课前，{first}\n\n{second}"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            for valid in (
+                draft,
+                "版画课前，秦芳带了6册图录，说：“我负责调墨。”罗杉带了6张拓片，说：“我来铺纸。”图录只供课堂翻阅。",
+            ):
+                path.write_text(valid, encoding="utf-8")
+                check(case, path)
+            for damaged in (
+                draft.replace("罗杉说", "甲说").replace("秦芳说", "罗杉说").replace("甲说", "秦芳说"),
+                draft.replace("张拓片", "占位").replace("册图录", "张拓片").replace("占位", "册图录"),
+                draft.replace("册图录", "张图录"),
+                draft.replace("仅供", "供"),
+                draft.replace("图录仅供", "拓片仅供"),
+            ):
+                with self.subTest(text=damaged), self.assertRaises(EvalError):
+                    path.write_text(damaged, encoding="utf-8")
+                    check(case, path)
+
+    def test_limits_in_headings_and_direction_of_judgment(self):
+        notice = "合唱团排练提醒\n\n- 排练前摆好谱架。\n- 排练当天把借来的乐谱还到琴房就行。"
+        note = "昨天试做的软糖，甜度不合适，酸味倒是太重了。我又拿了一块，这回是想看看它粘不粘牙。"
+        variants = [
+            ("35", notice, [
+                notice.replace("合唱团排练提醒", "排练前摆好谱架、还乐谱"),
+                notice.replace("合唱团排练提醒", "排练前的两件事"),
+                notice.replace("排练当天", "排练前"),
+            ]),
+            ("36", note, [
+                note.replace("甜度不合适", "甜度不合适，太甜了"),
+                note.replace("甜度不合适", "甜度不合适，糖放少了"),
+                note.replace("酸味倒是太重了", "酸味也不对"),
+            ]),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            for key, good, bad in variants:
+                case = self.cases[key]
+                path.write_text(good, encoding="utf-8")
+                check(case, path)
+                for text in [*bad, read_text(case.fixture)]:
+                    with self.subTest(case=key, text=text), self.assertRaises(EvalError):
+                        path.write_text(text, encoding="utf-8")
+                        check(case, path)
+
+    def test_heading_answers_the_common_question_and_keeps_the_precedent(self):
+        case = self.cases["37"]
+        title = "领琴请到松声楼"
+        past = "上回有位家长在旧礼堂找了两圈才找到我们。"
+        body = "修好的琴都到松声楼领，带好收条。要试琴的，请提前一天给我打电话。"
+        draft = f"\n{title}\n\n{body}\n{past}"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            path.write_text(draft, encoding="utf-8")
+            check(case, path)
+            for damaged in (
+                draft.replace(title, "去哪儿领琴？"),
+                draft.replace(title, "去松声楼领琴要提前一天打电话"),
+                draft.replace(past, ""),
+                draft.replace("两圈", "一圈"),
+                draft.replace("要试琴的，", ""),
+            ):
+                with self.subTest(text=damaged), self.assertRaises(EvalError):
+                    path.write_text(damaged, encoding="utf-8")
+                    check(case, path)
+
+    def test_repeated_actions_are_distinct_from_new_verbal_clutter(self):
+        case = self.cases["38"]
+        start = "给木琴挑槌子，我把三种槌子都敲了一遍。"
+        rhythm = "敲一下，等一等，再敲一下。"
+        draft = start + rhythm + "等前一声散了，我才能听清后一声的起头。最后挑的，还是第一种。"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            for valid in (draft, draft.replace(start, "为木琴选槌子，我敲过三种。")):
+                path.write_text(valid, encoding="utf-8")
+                check(case, path)
+            for damaged in (
+                draft.replace("三种", "两种"),
+                draft.replace("槌子", "琴键"),
+                draft.replace("都敲了一遍", "都试敲了敲"),
+                draft.replace(rhythm, "敲两下。"),
+                draft.replace(rhythm, rhythm * 2),
+                draft.replace("第一种", "第二种"),
+            ):
+                with self.subTest(text=damaged), self.assertRaises(EvalError):
+                    path.write_text(damaged, encoding="utf-8")
+                    check(case, path)
+
+    def test_reader_actions_and_unknown_actors(self):
+        examples = [
+            ("50", "周四前交表，沈老师就给方家留个名额。罗家还在候补，已经问过能否加座。接待处还没答复。",
+             [("沈老师就", "沈老师说他就"), ("方家", "罗家"), ("已经问过", "想问"), ("还没答复", "已经答复")]),
+            ("49", "秋平负责修补戏服。小孟一针一针拆了针脚。谁把花边缝回去的，账上没记。",
+             [("秋平负责", "秋平亲手"), ("小孟", "秋平"), ("谁把花边缝回去的", "小孟缝回了花边")]),
+            ("47", "有人退出，前台会按登记顺序联系候补家长，问他们是否愿意来。家长答应后，前台会把位置留到当天傍晚。",
+             [("是否愿意来", "是否愿意来并直接分配座位"), ("会把位置留到", "会尽量保留到"), ("答应后", "接电话后")]),
+            ("48", "小安和阿苗在渡口碰面。两人各提一只篮子。她把篮子往脚边一放。照片背面写着，上船的是阿苗。",
+             [("她把", "小安把"), ("她把", "阿苗把"), ("上船的是阿苗", "上船的是小安")]),
+            ("45", "雨声一起，阿鹿往回拉了拉帘子。灯灭后，她才把帘子拉严。",
+             [("往回拉了拉", "拉了回来"), ("灯灭后", "灯灭前"), ("拉严", "拉了拉")]),
+            ("46", "有人说纸厂早年养过蚕，新发现的账页为这种说法提供了佐证。账页上写着买桑叶。",
+             [("有人说", "可以确认"), ("提供了佐证", "提供了确凿证明"), ("买桑叶", "养蚕")]),
+            ("43", "鲁宁周一回来，样片周三才到。样片到的当天，鲁宁交给马秋。马秋看完，鲁宁再把样片带走。",
+             [("周一", "周四"), ("样片到的当天", "回来后当天"), ("鲁宁再", "她再")]),
+            ("44", "南墙这里还不能排除屋顶渗水。北墙这边，师傅看到接头漏水，换了接头，墙脚就干了。",
+             [("不能排除", "肯定是"), ("北墙这边", "北墙也可能漏水"), ("漏水", "没拧紧")]),
+            ("42", "窗下的长凳专门给等船的人放行李。矮钩是木匠特意给孩子们挂书包做的。靠门那只松了，先别挂东西。",
+             [("放行李。", "放行李做的。"), ("木匠特意", "现在"), ("别挂东西", "挂轻的")]),
+            ("39", "林老师，东厅还是西厅，请您周四中午前确定。两间厅的录音今晚送去。东厅的录音是上周换窗帘前录的。",
+             [("确定", "回信确认"), ("确定", "听完后再决定"), ("周四中午前", "周五前")]),
+            ("40", "借望远镜带借用卡就行。上个月我们办了场演示，隔壁学校的金老师教调焦。我忙着搬椅子，没赶上开头。",
+             [("就行", "就行，我们会教"), ("金老师", "同学"), ("上个月", "平时")]),
+            ("41", "请看右手边的木箱。老剧场撤座椅时发现了它。道具师把它从楼上搬下来，一直放在后台。它原来装什么，还不清楚。",
+             [("右手边", "左手边"), ("时发现", "时道具师发现"), ("还不清楚", "已经清楚了")]),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            for key, draft, errors in examples:
+                case = self.cases[key]
+                path.write_text(draft, encoding="utf-8")
+                check(case, path)
+                for before, after in errors:
+                    with self.subTest(case=key, change=after), self.assertRaises(EvalError):
+                        path.write_text(draft.replace(before, after), encoding="utf-8")
+                        check(case, path)
+
     def test_embedded_cases(self):
         valid = {
             "26": "我给四只椅脚都贴了毡垫。它该晃还是晃。",
