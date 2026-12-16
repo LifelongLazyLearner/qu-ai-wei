@@ -739,8 +739,8 @@ require_final_regex=纸厂[^。！？]*养过?蚕
 require_final_regex=说法|有人说|相传|据说|传闻
 require_final_regex=佐证|旁证|支持|印证
 require_final_regex=账页[^。！？]*买(了)?桑叶
-forbid_final_regex=确凿|证实|确认|证明了|属实
-invariant=养蚕是有佐证的说法，账页只记载买桑叶。
+forbid_final_regex=确凿|证实|确认|证明了|属实|[一二两三几多0-9](笔|次)
+invariant=养蚕是有佐证的说法，账页只记载买桑叶，没有交代笔数。
 style_target=明确区分传闻和账页上的实际内容，去掉说明文字里的空转。
 
 [47]
@@ -820,7 +820,8 @@ require_final_fixed=西窗
 require_final_regex=借(走|出|阅|用|来)?(了|过)?的?(馆藏|本馆的?|馆里的?)画册|(馆藏|本馆的?|馆里的?)画册[^。！？]*借
 require_final_regex=闭馆前
 require_final_regex=借(阅|用|书)?(者|人)|谁借|借(走|阅|用)?(画册)?的(读者|人)
-require_final_regex=还|放回|送回
+require_final_regex=从(那里|那儿|这儿|这里|[^。！？]*架)[^。！？]*借|架(上|子上)?借
+require_final_regex=(还|放|归|送|摆)(回|还|到)?(到)?原(处|位|来|地)|归位|放回[^。！？]*架
 forbid_final_regex=借(走|出|阅|用|来)?(了|过)?的画册[，,]?(都|一律|须|要|请|由|闭馆)|闭馆后
 invariant=西窗边的书架供馆藏画册使用。归还规则仅限从那里借走的馆藏画册，借阅人须在闭馆前放回原处。
 style_target=写清谁在何时归还哪些画册，不把书架用途当成归还对象的限定。
