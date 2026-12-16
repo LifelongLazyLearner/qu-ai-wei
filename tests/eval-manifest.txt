@@ -795,3 +795,17 @@ require_final_regex=接待处[^。！？]*(没|未)[^。！？]*答复
 forbid_final_regex=沈老师(说|表示|答应|承诺|告诉)
 invariant=沈老师有条件地为方家留位，未说这是他本人的话。罗家已经问过加座，仍在等答复。
 style_target=分清两家的不同进展，压缩套话，不补说话人。
+
+[51]
+fixture=tests/fixtures/51-restricted-group.md
+file=51-output.md
+mode=embedded
+request=用 qu-ai-wei 把通知写得顺一些，只给正文。
+require_final_regex=东苑
+require_final_regex=赶不上末班车|错过末班车|来不及赶上末班车
+require_final_regex=一辆小巴
+require_final_regex=所有夜班员工|全体夜班员工|夜班员工都|每位夜班员工
+require_final_regex=收到[^。！？]*通知|通知[^。！？]*收到
+forbid_final_regex=(^|[。！？；])(住在)?东苑的夜班员工(下班后)?(都|普遍)?赶不上末班车
+invariant=小巴留给住在东苑且下班赶不上末班车的夜班员工。原文没有说住在东苑的夜班员工都赶不上末班车。集合地点通知覆盖全部夜班员工。
+style_target=简化集合地点的说明，保留留车和通知各自的范围。
