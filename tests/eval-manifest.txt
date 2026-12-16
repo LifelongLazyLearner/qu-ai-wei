@@ -752,7 +752,7 @@ require_final_regex=有人退出
 require_final_regex=按登记顺序[^。！？]*候补家长
 require_final_regex=愿不愿意|是否愿意|还想不想
 require_final_regex=家长(答应|同意|确认)[^。！？]*(留到|留至|保留到|保留至)当天傍晚
-forbid_final_regex=直接分配|保证有位|联系后就留|尽量保留
+forbid_final_regex=直接分配|保证有位|联系后就留|尽量保留|家长(答应|同意|确认)(以|之)?前[^。！？]*留
 invariant=退出后只按序询问候补家长。家长答应后才确定留位到当天傍晚。
 style_target=删去说明式铺垫，分清征询与有条件的承诺。
 
@@ -792,7 +792,7 @@ require_final_regex=沈老师[^。！？]*方家[^。！？]*留[^。！？]*名
 require_final_regex=罗家[^。！？]*候补
 require_final_regex=问过[^。！？]*加座|加座[^。！？]*问过
 require_final_regex=接待处[^。！？]*(没|未)[^。！？]*答复
-forbid_final_regex=沈老师(说|表示|答应|承诺|告诉)
+forbid_final_regex=沈老师(说|表示|答应|承诺|告诉)|沈老师[^。！？]*(不再|不会|不能|不给|不留|不保留)[^。！？]*名额
 invariant=沈老师有条件地为方家留位，未说这是他本人的话。罗家已经问过加座，仍在等答复。
 style_target=分清两家的不同进展，压缩套话，不补说话人。
 
@@ -807,5 +807,20 @@ require_final_regex=一辆小巴
 require_final_regex=所有夜班员工|全体夜班员工|夜班员工都|每位夜班员工
 require_final_regex=收到[^。！？]*通知|通知[^。！？]*收到
 forbid_final_regex=(^|[。！？；])(住在)?东苑的夜班员工(下班后)?(都|普遍)?赶不上末班车
+forbid_final_regex=东苑(的夜班员工)?(或|或者|或是|还是)[^。！？]*末班车|(只(有)?|仅(有)?)(住在)?东苑[^。！？]*夜班员工[^。！？]*收到
 invariant=小巴留给住在东苑且下班赶不上末班车的夜班员工。原文没有说住在东苑的夜班员工都赶不上末班车。集合地点通知覆盖全部夜班员工。
 style_target=简化集合地点的说明，保留留车和通知各自的范围。
+
+[52]
+fixture=tests/fixtures/52-limited-items.md
+file=52-output.md
+mode=embedded
+request=用 qu-ai-wei 把图书室的这段提醒写简洁，只给正文。
+require_final_fixed=西窗
+require_final_regex=借(走|出|阅|用|来)?(了|过)?的?(馆藏|本馆的?|馆里的?)画册|(馆藏|本馆的?|馆里的?)画册[^。！？]*借
+require_final_regex=闭馆前
+require_final_regex=借(阅|用|书)?(者|人)|谁借|借(走|阅|用)?(画册)?的(读者|人)
+require_final_regex=还|放回|送回
+forbid_final_regex=借(走|出|阅|用|来)?(了|过)?的画册[，,]?(都|一律|须|要|请|由|闭馆)|闭馆后
+invariant=西窗边的书架供馆藏画册使用。归还规则仅限从那里借走的馆藏画册，借阅人须在闭馆前放回原处。
+style_target=写清谁在何时归还哪些画册，不把书架用途当成归还对象的限定。
