@@ -1,0 +1,3 @@
+# Preserve exact contract text and fixture offsets on autocrlf checkouts.
+* text=auto eol=lf
+*.gif binary

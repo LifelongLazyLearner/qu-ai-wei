@@ -46,9 +46,10 @@ def build_packet(args: argparse.Namespace, manifest: dict[str, Case]) -> None:
     review: list[str] = [
         "# qu-ai-wei 人工盲评",
         "",
-        "不要查看同目录的 `answer-key.json`，直到所有评分完成。",
+        "请只根据请求和原文独立评分。先封存首轮意见，再看核对项。所有评审完成前不要查看版本映射。",
         "",
     ]
+    checklist = ["# 评分后复核", "", "原文优先。核对项与原文不符时，另记分歧，保留首轮意见。", ""]
     case_ids = args.cases
     candidate_a = set(rng.sample(case_ids, len(case_ids) // 2))
     key: dict[str, object] = {
@@ -90,10 +91,12 @@ def build_packet(args: argparse.Namespace, manifest: dict[str, Case]) -> None:
                 "",
             ]
         )
+        if case.invariants or case.style_targets:
+            checklist.extend([f"## 案例 {case_id}", ""])
         if case.invariants:
-            review.extend(["内容核对", *[f"- {item}" for item in case.invariants], ""])
+            checklist.extend(["内容核对", *[f"- {item}" for item in case.invariants], ""])
         if case.style_targets:
-            review.extend(["表达核对", *[f"- {item}" for item in case.style_targets], ""])
+            checklist.extend(["表达核对", *[f"- {item}" for item in case.style_targets], ""])
         mapping: dict[str, str] = {}
         hashes: dict[str, str] = {}
         for label, (source, text) in zip(("A", "B"), labels):
@@ -113,15 +116,17 @@ def build_packet(args: argparse.Namespace, manifest: dict[str, Case]) -> None:
         key["cases"][case_id] = {"mapping": mapping, "sha256": hashes}
 
     out_dir.parent.mkdir(parents=True, exist_ok=True)
-    # Move both artifacts into place together and reject concurrent overwrites.
+    # Move all artifacts into place together and reject concurrent overwrites.
     with TemporaryDirectory(prefix=".review-", dir=out_dir.parent) as stage:
         staged = Path(stage)
         (staged / "review.md").write_text("\n".join(review), encoding="utf-8")
+        (staged / "checklist.md").write_text("\n".join(checklist), encoding="utf-8")
         (staged / "answer-key.json").write_text(
             json.dumps(key, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         staged.rename(out_dir)
     print(f"wrote {out_dir / 'review.md'}")
+    print(f"wrote {out_dir / 'checklist.md'}")
     print(f"wrote {out_dir / 'answer-key.json'}")
 
 

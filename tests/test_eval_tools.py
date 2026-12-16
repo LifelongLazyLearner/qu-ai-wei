@@ -136,13 +136,17 @@ class EvalToolsTests(unittest.TestCase):
                 baseline_dir=root, candidate_dir=root,
                 baseline_skill=root / "skill.md", candidate_skill=root / "skill.md",
                 model="test", settings="test", out_dir=root / "review", seed=7,
-                cases=["01", "04", "15", "29", "30"],
+                cases=["35", "04", "15", "29", "30"],
             )
             args.baseline_skill.write_text("test", encoding="utf-8")
             for case_id in args.cases:
                 (root / cases[case_id].output_file).write_text("正文。", encoding="utf-8")
             build_packet(args, cases)
             packet = (args.out_dir / "review.md").read_text(encoding="utf-8")
+            checklist = (args.out_dir / "checklist.md").read_text(encoding="utf-8")
+            for hint in (*cases["35"].invariants, *cases["35"].style_targets):
+                self.assertNotIn(hint, packet)
+                self.assertIn(hint, checklist)
             draft, *stops = packet.split("## 案例 ")[1:]
             self.assertLess(draft.index("A 能按"), draft.index("### 输出 B"))
             self.assertLess(draft.index("B 能按"), draft.index("选择"))
@@ -180,7 +184,7 @@ class EvalToolsTests(unittest.TestCase):
             build_packet(args, cases)
             self.assertEqual(
                 {path.name for path in args.out_dir.iterdir()},
-                {"review.md", "answer-key.json"},
+                {"review.md", "checklist.md", "answer-key.json"},
             )
             with self.assertRaisesRegex(SystemExit, "output directory is not empty"):
                 build_packet(args, cases)

@@ -13,11 +13,11 @@ MANIFEST = ROOT / "tests/eval-manifest.txt"
 # Preserve the historical order in which the run checker reports failures.
 CHECK_KEYS = ("require_output_exact",) + tuple(
     f"{action}_{scope}_{kind}"
-    for scope in ("output", "final", "editable")
+    for scope in ("output", "final", "editable", "heading")
     for kind in ("fixed", "regex")
     for action in ("require", "forbid")
 )
-META_KEYS = {"fixture", "file", "mode", "request", "note", "protected", "invariant", "style_target"}
+META_KEYS = {"fixture", "file", "mode", "request", "note", "protected", "protected_block", "invariant", "style_target"}
 
 
 @dataclass(frozen=True)
@@ -55,7 +55,9 @@ def read_cases(path: Path = MANIFEST) -> dict[str, Case]:
         if not fixture.is_file():
             raise EvalError(f"{case_id}: missing eval fixture: {fixture}")
         protected = []
-        literals = section.many("protected")
+        # Keep ordinary protected strings literal, including code with backslashes.
+        blocks = tuple(value.replace(r"\n", "\n") for value in section.many("protected_block"))
+        literals = section.many("protected") + blocks
         if literals:
             source = read_text(fixture)
             for literal in literals:
