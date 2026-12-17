@@ -262,6 +262,20 @@ class RewriteContractTests(unittest.TestCase):
 
     def test_reader_actions_and_unknown_actors(self):
         examples = [
+            ("61", "今天在黄荆巷旧礼堂做灯，看看纸的厚薄对透光有什么影响。薄纸和厚纸每人各拿一张，四个人共用一盏小灯。"
+             "纸和灯都不用自己带。用夹子把两张纸的长边夹在一起，围成筒，套在灯外面。看看哪边更亮。",
+             [("黄荆巷", ""), ("每人各", ""), ("四个人", "两个人"), ("长边", "短边"), ("不用", "要")]),
+            ("62", "我在老车站碰见一位师傅，正给长凳刷漆。隔壁补鞋的探出头来喊：“小舅，吃饭了！”"
+             "师傅没回头。我在旁边等了一会儿，他才放下刷子。我不知道两人什么关系，也没问师傅姓什么。",
+             [("师傅没回头", "小舅没回头"), ("小舅，", "舅舅，"), ("不知道", "知道"), ("没问", "问了")]),
+            ("63", "周六同一张预约单分开到场才要换纸票\n已有纸票的请直接走北门。需要换票的请先到院内东窗。"
+             "院内西窗只退票。北门只验票，不换票。其余人也可在北门出示预约码进场。",
+             [("同一张预约单", ""), ("分开到场", ""), ("预约码", "身份证"), ("东窗", "西窗")]),
+            ("64", "阿汶，咱爸那件褂子，真叫你说着了，袖子短了一截。\n\n"
+             "你信里说你那儿有一样颜色的布。这周要是用不着，能不能先剪两条给我寄来？"
+             "上回的蓝线我这儿还有，甭寄了。\n\n"
+             "你别跟爸说啊。上回改完，他跟人显摆了半条街，说自个儿又长个儿了。",
+             [("显摆", "炫耀"), ("两条", "三条"), ("先剪", "赶紧剪"), ("这周", "今天")]),
             ("59", "两家分馆试用新排班表，调整了排班，也给了我们重新认识读者需求的机会。"
              "东馆比平时多开了一晚，西馆没加夜场。多少读者愿意晚上来，还不清楚。",
              [("机会", "结果"), ("东馆", "两家分馆"), ("没加", "加了")]),
@@ -374,8 +388,8 @@ class RewriteContractTests(unittest.TestCase):
 
     def test_equivalent_wording_still_requires_the_relevant_detail(self):
         variants = [
-            ("04", "【门检】判断：不确定 | 证据：渠道未知 | 行动：请确认用在品牌广告还是自媒体。", "用在品牌广告还是自媒体"),
-            ("04", "【门检】判断：不确定 | 证据：发布场景不明 | 行动：请确认用于品牌广告还是自媒体。", "用于品牌广告还是自媒体"),
+            ("04", "【门检】判断：不确定 | 证据：渠道未知 | 行动：请确认用在品牌广告还是自媒体，哪些话须照留。", "用在品牌广告还是自媒体"),
+            ("04", "【门检】判断：不确定 | 证据：发布场景不明 | 行动：请确认用于品牌广告还是自媒体，哪些话须保留。", "用于品牌广告还是自媒体"),
             ("05", "【门检】判断：AI 高频写作症状 | 证据：地址未填\n终稿\nXX 路\n"
              "【打磨报告】\n· 结构：无\n· 语言：无\n· 保留：「XX 路」\n【需作者确认】\n请补全路名。", "路名"),
             ("06", "团队正在完善协作机制，提高效率。", "协作机制"),
@@ -388,6 +402,48 @@ class RewriteContractTests(unittest.TestCase):
                     check(self.cases[key], path)
                     path.write_text(valid.replace(detail, "细节"), encoding="utf-8")
                     with self.assertRaises(EvalError):
+                        check(self.cases[key], path)
+
+    def test_uncertain_use_requires_a_question_about_context_and_protected_text(self):
+        gate = "【门检】判断：不确定 | 证据：发布场景和定稿范围不明 | 行动："
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reply.md"
+            for question in ("准备发在哪里？", "这段话打算用在什么场合？", "发布平台是哪里？"):
+                path.write_text(gate + question + "哪些话需要原样保留？", encoding="utf-8")
+                check(self.cases["04"], path)
+            for reply in (
+                "请确认发布日期和定稿内容。", "请确认是否需要润色发布并保留标题。",
+                "准备发在哪里？", "请确认哪些话需要原样保留。",
+                "准备发在哪里？哪些话需要原样保留？\n终稿\n试听一下。",
+                "请确认发布渠道及须照留的内容。\n## 终稿\n试听一下。",
+            ):
+                path.write_text(gate + reply, encoding="utf-8")
+                with self.subTest(reply=reply), self.assertRaises(EvalError):
+                    check(self.cases["04"], path)
+
+    def test_correction_can_stand_but_repetitive_contrast_must_change_on_request(self):
+        case = self.cases["09"]
+        source = read_text(case.fixture).strip()
+        deadline = source.split("。")[1] + "。"
+        report = f"\n【打磨报告】\n· 结构：保留纠错\n· 语言：无\n· 保留：「{deadline}」"
+        reply = "【门检】\n终稿\n" + source + report
+        emotion = ("【门检】判断：已有可辨识声口（已授权编辑）\n终稿\n"
+                   "周三我在公园等了他半小时。我气的是他一直没告诉我他会晚到，倒不是气他迟到。"
+                   "我不图他道歉，就想让他下次提前说一声。")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reply.md"
+            for key, valid, errors in (
+                ("09", reply, (("不是退款", "已经退款"), ("尚未结算", "已经结算"),
+                               ("。银行", "。钱已经退回。银行"), ("通常", "一定"), ("日内", "日后"))),
+                ("10", emotion, (("没告诉我", "告诉过我"), ("提前", "事后"),
+                                 ("我气的是", "我不是气他迟到，而是气"))),
+            ):
+                path.write_text(valid, encoding="utf-8")
+                check(self.cases[key], path)
+                for old, new in errors:
+                    self.assertIn(old, valid)
+                    path.write_text(valid.replace(old, new, 1), encoding="utf-8")
+                    with self.subTest(case=key, change=new), self.assertRaises(EvalError):
                         check(self.cases[key], path)
 
     def test_embedded_cases(self):

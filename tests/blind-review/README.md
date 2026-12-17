@@ -7,8 +7,8 @@
 在相同模型、相同设置、彼此隔离的干净会话里，分别运行 `tests/eval-manifest.txt` 中除敏感信息样本 07 外的全部案例。把输出保存为：
 
 ```text
-<baseline-dir>/01-output.md ... 60-output.md（不含 07）
-<candidate-dir>/01-output.md ... 60-output.md（不含 07）
+<baseline-dir>/01-output.md ... 64-output.md（不含 07）
+<candidate-dir>/01-output.md ... 64-output.md（不含 07）
 ```
 
 案例清单从 manifest 读取。案例 04、15、29 和 30 只评价是否正确提问或停手，单独记录，不计入成稿文风评分。敏感信息样本 07 用 `tests/check-runs.sh` 做通过 / 失败检查，不进入文风盲评。
@@ -21,16 +21,17 @@ python3 tests/blind-review/prepare.py \
   --candidate-dir <candidate-dir> \
   --baseline-skill <baseline-skill.md> \
   --candidate-skill <candidate-skill.md> \
+  --counterbalance \
   --model <model> \
   --settings <shared-settings> \
   --out-dir tests/runs/blind-review
 ```
 
-评审包的三份文件一起写入目标目录，已有包会被保留。
+建议加上 `--counterbalance`。程序按题随机排列两份完整答卷，让新旧版本尽量各占一半的 A 位，再为第二位评审逐题对调。默认每次生成新种子，复核时可用 `--seed` 传入已封存的种子。省略 `--counterbalance` 仍生成原有的三份文件。不要混用不同次生成的评审包和映射。已有包会被保留。
 
-- `review.md`：首轮只交给评分人这份文件，包含原文、请求和 A / B。
+- 第一位评审只看 `review.md`，第二位只看 `review-reversed.md`。两份均含原文、请求和匿名答卷。
 - `checklist.md`：两人分别封存评分后再发，单独记录遗漏、争议和清单自身的错误。以原文为准，保留首轮结果。
-- `answer-key.json`：尽量平衡的版本映射、skill 文件摘要及模型 / 设置记录，评分结束前不要打开。
+- 封存两份评分后才读 `answer-key.json`。第一份用 `mapping` 解盲，第二份用 `reverse_mapping`。两份展示文字按 A、B 记录的摘要分别在 `sha256`、`reverse_sha256` 下。保留原始票和每人的文字理由。
 
 每个案例分别判断：
 
@@ -39,7 +40,7 @@ python3 tests/blind-review/prepare.py \
 3. **自然度**：AI 套话、翻译腔和机械结构是否减少。
 4. **克制**：有没有把真人表达、术语或必要结构过度清洗。
 
-四项各打 1–5 分，再选 `A`、`B` 或 `平局`，并写一句能指向具体文本的理由。至少两名评分人独立完成；评分结束后再用 `answer-key.json` 解盲。版本只有在事实与原意不退步，且自然度或克制有稳定改善时才算更好。
+四项各打 1–5 分，再选 `A`、`B` 或 `平局`，并写一句能指向具体文本的理由。至少两名评分人独立完成。按篇汇总时只计一次，双方偏好相反记为平，一票偏好一票平按有偏好的那票计。另报两人各自的票数及 A、B 位置的票数。版本只有在事实与原意不退步，且自然度或克制有稳定改善时才算更好。
 
 ## 怎么核对保义和自然度
 
