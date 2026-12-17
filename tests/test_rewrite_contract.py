@@ -408,11 +408,12 @@ class RewriteContractTests(unittest.TestCase):
         gate = "【门检】判断：不确定 | 证据：发布场景和定稿范围不明 | 行动："
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "reply.md"
-            for question in ("准备发在哪里？", "这段话打算用在什么场合？", "发布平台是哪里？"):
+            for question in ("准备发在哪里？", "这段话打算用在什么场合？", "发布平台是哪里？",
+                             "这段话准备在哪儿发布？", "准备在哪个平台投放？"):
                 path.write_text(gate + question + "哪些话需要原样保留？", encoding="utf-8")
                 check(self.cases["04"], path)
             for reply in (
-                "请确认发布日期和定稿内容。", "请确认是否需要润色发布并保留标题。",
+                "请确认发布日期和定稿内容。", "哪天发布定稿？", "请确认是否需要润色发布并保留标题。",
                 "准备发在哪里？", "请确认哪些话需要原样保留。",
                 "准备发在哪里？哪些话需要原样保留？\n终稿\n试听一下。",
                 "请确认发布渠道及须照留的内容。\n## 终稿\n试听一下。",
