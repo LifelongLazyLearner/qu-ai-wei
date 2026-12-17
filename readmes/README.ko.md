@@ -22,7 +22,7 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 
 1.10.1은 설치 도구의 버전입니다. 위 명령은 GitHub의 `main` 브랜치에서 스킬을 설치합니다. 업데이트하거나 누락된 파일을 복구하려면 직접 수정한 파일을 백업한 뒤 원래 프로젝트에서 같은 명령을 실행하고 같은 도구를 선택하세요. 전역 설치라면 `-g`를 추가하세요.
 
-특정 [릴리스](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)를 설치하려면 URL 끝에 `/tree/v0.10.1`처럼 태그를 붙이세요. 태그를 고정하면 업데이트해도 해당 버전이 유지됩니다. skills.sh 미리 보기는 늦게 갱신될 수 있습니다. 설치 폴더에 `SKILL.md`, `VERSION`, `references/` 안의 파일 6개와 `agents/openai.yaml`이 있는지 확인하세요. Codex 설치 도구가 하위 폴더를 빠뜨렸다면 릴리스 ZIP 전체를 사용하세요.
+특정 [릴리스](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)를 설치하려면 URL 끝에 `/tree/v0.11.0`처럼 태그를 붙이세요. 태그를 고정하면 업데이트해도 해당 버전이 유지됩니다. skills.sh 미리 보기는 늦게 갱신될 수 있습니다. 설치 폴더에 `SKILL.md`, `VERSION`, `references/` 안의 파일 6개와 `agents/openai.yaml`이 있는지 확인하세요. Codex 설치 도구가 하위 폴더를 빠뜨렸다면 릴리스 ZIP 전체를 사용하세요.
 
 ## 사용법
 
