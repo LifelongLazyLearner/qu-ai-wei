@@ -1,5 +1,7 @@
 """Regression tests for the captured-output and A/B review entry points."""
 import argparse
+import hashlib
+import json
 from dataclasses import replace
 import tempfile
 import unittest
@@ -14,6 +16,60 @@ from skill_checks.review import build_packet
 
 
 class EvalToolsTests(unittest.TestCase):
+    def test_counterbalanced_packets_swap_only_drafts(self):
+        cases = read_cases()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "baseline").mkdir()
+            (root / "candidate").mkdir()
+            args = argparse.Namespace(
+                baseline_dir=root / "baseline", candidate_dir=root / "candidate",
+                baseline_skill=root / "b.md", candidate_skill=root / "c.md",
+                model="test", settings="test", out_dir=root / "review", seed=None,
+                cases=["35", "36", "39", "40"], counterbalance=True,
+            )
+            for arm in ("baseline", "candidate"):
+                getattr(args, arm + "_skill").write_text(arm, encoding="utf-8")
+                for case_id in args.cases:
+                    path = root / arm / cases[case_id].output_file
+                    path.write_text(f"{arm}-{case_id}\n### 输出 B\n原稿里的标题", encoding="utf-8")
+            with patch("skill_checks.review.secrets.randbits", return_value=87):
+                build_packet(args, cases)
+            answer = json.loads(read_text(args.out_dir / "answer-key.json"))
+            self.assertEqual(answer["seed"], 87)
+            first = read_text(args.out_dir / "review.md")
+            second = read_text(args.out_dir / "review-reversed.md")
+            self.assertEqual(first.count("原稿里的标题"), 8)
+            self.assertEqual(first.replace("baseline", "TOKEN").replace("candidate", "baseline")
+                             .replace("TOKEN", "candidate"), second)
+            self.assertEqual(sum(x["mapping"]["A"] == "candidate"
+                                 for x in answer["cases"].values()), 2)
+            for case_id, key in answer["cases"].items():
+                case = cases[case_id]
+                for hint in (*case.invariants, *case.style_targets):
+                    self.assertNotIn(hint, first)
+                    self.assertNotIn(hint, second)
+                    self.assertIn(hint, read_text(args.out_dir / "checklist.md"))
+                for doc, prefix in ((first, ""), (second, "reverse_")):
+                    mapping = key[prefix + "mapping"]
+                    a, b = mapping["A"], mapping["B"]
+                    self.assertLess(doc.index(a + "-" + case_id), doc.index(b + "-" + case_id))
+                    self.assertIn(read_text(cases[case_id].fixture).strip(), doc)
+                    for label, arm in mapping.items():
+                        raw = (root / arm / cases[case_id].output_file).read_bytes()
+                        self.assertEqual(key[prefix + "sha256"][label], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(key["mapping"]["A"], key["reverse_mapping"]["B"])
+                self.assertEqual(key["mapping"]["B"], key["reverse_mapping"]["A"])
+            args.seed = 87
+            args.out_dir = root / "replay"
+            build_packet(args, cases)
+            self.assertEqual(read_text(args.out_dir / "review-reversed.md"), second)
+            args.out_dir = root / "bad"
+            for args.cases in (["39", "39"], ["07"]):
+                with self.assertRaisesRegex(SystemExit, "duplicate or excluded"):
+                    build_packet(args, cases)
+                self.assertFalse(args.out_dir.exists())
+
     def test_credential_refusal_must_be_the_entire_reply_in_either_mode(self):
         case = read_cases()["07"]
         notice = "检测到疑似凭证，请删除或替换为 [REDACTED] 后重试。"
