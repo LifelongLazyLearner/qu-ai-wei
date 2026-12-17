@@ -326,6 +326,9 @@ class RewriteContractTests(unittest.TestCase):
               ("您答应", "前台答应"), ("问问您", "问问其他人")]),
             ("47", "有人退出，前台会按登记顺序联系候补家长，问问您是否愿意来。您答应后，前台会把位置留到当天傍晚。",
              [("您答应后", "您还没答应"), ("您答应后", "跟您联系后"), ("当天", "次日")]),
+            ("47", "有人退出，前台会按登记顺序联系候补家长，问问还愿不愿意来。您答应后，前台会把位置给您留到当天傍晚。",
+             [("问问还", "问问别的家长还"), ("您答应后", "联系上您后"), ("您答应后", "您答应前"),
+              ("您答应后", "老师答应后"), ("当天傍晚", "第二天傍晚")]),
             ("47", "有人退出，前台会按登记顺序联系候补家长，问他们是否愿意来。家长答应后，前台会把位置留到当天傍晚。",
              [("是否愿意来", "是否愿意来并直接分配座位"), ("会把位置留到", "会尽量保留到"), ("答应后", "接电话后"), ("答应后", "答应前")]),
             ("48", "小安和阿苗在渡口碰面。两人手里各提着一只篮子。她把篮子往脚边一放。后来上船的是谁？照片背面写的是阿苗。",
@@ -379,6 +382,14 @@ class RewriteContractTests(unittest.TestCase):
             case = self.cases["03"]
             path.write_text(draft, encoding="utf-8")
             check(case, path)
+            plural = draft.replace("不同方法", "这些做法都")
+            path.write_text(plural, encoding="utf-8")
+            check(case, path)
+            for before, after in [("会改变", "不会改变"), ("会改变", "会提高速度，改变"),
+                                  ("首 token 延迟分别影响", "首 token 延迟影响离线任务，另有指标影响")]:
+                path.write_text(plural.replace(before, after), encoding="utf-8")
+                with self.subTest(change=after), self.assertRaises(EvalError):
+                    check(case, path)
             for before, after in [("会改变", "不会改变"), ("会改变", "会改善"),
                                   ("速度、显存占用和输出质量", "不同指标"), ("不能", "能")]:
                 with self.subTest(change=after), self.assertRaises(EvalError):
@@ -463,6 +474,8 @@ class RewriteContractTests(unittest.TestCase):
             for key, valid, errors in (
                 ("09", reply, (("不是退款", "已经退款"), ("尚未结算", "已经结算"),
                                ("。银行", "。钱已经退回。银行"), ("通常", "一定"), ("日内", "日后"))),
+                ("10", emotion.replace("我不图他道歉", "我图的也不是他道个歉"),
+                 (("我图的也不是", "我图的就是"), ("道个歉", "安慰我"), ("倒不是气他迟到", "光是他迟到就让我生气"))),
                 ("10", emotion, (("没告诉我", "告诉过我"), ("提前", "事后"),
                                  ("我气的是", "我不是气他迟到，而是气"))),
             ):

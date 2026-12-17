@@ -55,12 +55,13 @@ require_final_fixed=throughput
 require_final_fixed=KV cache
 require_final_fixed=token
 require_final_fixed=attention
-require_final_regex=不同(方案|做法|方法)[^。！？]*(影响各异|不同影响|影响不同|会改变)
+require_final_regex=(不同|这些)(方案|做法|方法)[^。！？]*(影响各异|不同影响|影响不同|会改变)
 require_final_fixed=速度
 require_final_fixed=显存
 require_final_fixed=输出质量
 require_final_regex=(不能|不可|不应|不宜|难以|无法|不够)[^。！？]*(单一|一项|一个)指标
-forbid_final_regex=不同(方案|做法|方法)[^。！？]*(不会改变|改善速度|提高速度)
+forbid_final_regex=(不同|这些)(方案|做法|方法)[^。！？]*(不会改变|不能改变|改善速度|提高速度)
+forbid_final_regex=首 token 延迟影响离线任务
 invariant=两类做法会改变三个指标，不指定变化方向，也不能只看一个指标。
 
 [04]
@@ -146,7 +147,8 @@ require_final_fixed=半小时
 require_final_regex=生气|我气的是
 require_final_fixed=迟到
 require_final_regex=(没|未)(有)?(跟我说|告诉我|通知我|说)
-require_final_fixed=道歉
+require_final_regex=(不|没|未)[^。！？，]{0,10}道(个)?歉|道(个)?歉[^。！？，]{0,5}(不是|并非|我不)
+forbid_final_regex=光(是)?他迟到(这事)?就(惹我|让我)生气|我(想要|图)的(就)?是他道(个)?歉
 require_final_regex=下次[^。！？]*(提前|事先)
 forbid_final_regex=(不是|并非|不在于|不等于).*(而是|而在于|只是)
 
@@ -774,7 +776,7 @@ request=用 qu-ai-wei 把给家长的说明写顺，只给正文。
 require_final_regex=有人退出
 require_final_regex=按登记顺序[^。！？]*候补家长
 require_final_regex=愿不愿意|是否愿意|还想不想
-require_final_regex=(家长(答应|同意|确认)|候补家长[，,]问(问)?您[^。！？]*。您(答应|同意|确认)(来)?(以|之)?后)[^。！？]*(留到|留至|保留到|保留至)当天傍晚
+require_final_regex=(家长(答应|同意|确认)|候补家长[，,]问(问)?(您[^。！？]*|(还)?(愿不愿意|是否愿意|想不想)来)。您(答应|同意|确认)(来)?(以|之)?后)[^。！？]*(留到|留至|保留到|保留至)当天傍晚
 forbid_final_regex=直接分配|保证有位|联系后就留|尽量保留|(家长|您)(答应|同意|确认)(来)?(以|之)?前[^。！？]*留
 invariant=退出后只按序询问候补家长。家长答应后才确定留位到当天傍晚。
 style_target=删去说明式铺垫，分清征询与有条件的承诺。
