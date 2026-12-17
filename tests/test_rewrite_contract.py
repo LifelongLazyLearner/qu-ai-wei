@@ -213,9 +213,33 @@ class RewriteContractTests(unittest.TestCase):
                     path.write_text(damaged, encoding="utf-8")
                     check(case, path)
 
+    def test_opportunity_is_not_an_accomplishment(self):
+        notice = ("【门检】判断：AI 高频写作症状 | 证据：重复口号\n终稿\n"
+                  "项目连续两周没有推进。团队评审了三次，没人拍板。效率出了问题，"
+                  "也给了我们重新认识问题的机会。我们会完善协作机制。虽然仍有挑战，只要大家一起努力，未来依然值得期待。\n"
+                  "【打磨报告】\n· 结构：先写事实\n· 语言：合并复述\n· 保留：「团队评审了三次，没人拍板。」")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            for wording in ("重新认识问题的机会", "机会重新审视问题", "更新认知的契机",
+                            "加深认识的机会", "机会把事情想得更透"):
+                path.write_text(notice.replace("重新认识问题的机会", wording), encoding="utf-8")
+                check(self.cases["01"], path)
+            path.write_text(notice.replace("未来", "项目前景"), encoding="utf-8")
+            check(self.cases["01"], path)
+            for damaged in (notice.replace("只要大家一起努力，", ""),
+                            notice.replace("值得期待", "不值得期待")):
+                path.write_text(damaged, encoding="utf-8")
+                with self.assertRaises(EvalError):
+                    check(self.cases["01"], path)
+            for wording in ("重新认识问题的成果", "认知升级的机会", "安排审批的机会", "更新认知的机会，已经提升了认知",
+                            "重新认识的机会，已经加深了认识"):
+                path.write_text(notice.replace("重新认识问题的机会", wording), encoding="utf-8")
+                with self.assertRaises(EvalError):
+                    check(self.cases["01"], path)
+
     def test_repeated_actions_are_distinct_from_new_verbal_clutter(self):
         case = self.cases["38"]
-        start = "给木琴挑槌子，我把三种槌子都敲了一遍。"
+        start = "给木琴挑槌子，我把三种槌子都试敲过了。"
         rhythm = "敲一下，等一等，再敲一下。"
         draft = start + rhythm + "等前一声散了，我才能听清后一声的起头。最后挑的，还是第一种。"
         with tempfile.TemporaryDirectory() as directory:
@@ -225,8 +249,9 @@ class RewriteContractTests(unittest.TestCase):
                 check(case, path)
             for damaged in (
                 draft.replace("三种", "两种"),
+                draft.replace("都试敲过了", "都敲了一遍"),
                 draft.replace("槌子", "琴键"),
-                draft.replace("都敲了一遍", "都试敲了敲"),
+                draft.replace("都试敲过了", "都试敲了敲"),
                 draft.replace(rhythm, "敲两下。"),
                 draft.replace(rhythm, rhythm * 2),
                 draft.replace("第一种", "第二种"),
@@ -237,6 +262,11 @@ class RewriteContractTests(unittest.TestCase):
 
     def test_reader_actions_and_unknown_actors(self):
         examples = [
+            ("59", "两家分馆试用新排班表，调整了排班，也给了我们重新认识读者需求的机会。"
+             "东馆比平时多开了一晚，西馆没加夜场。多少读者愿意晚上来，还不清楚。",
+             [("机会", "结果"), ("东馆", "两家分馆"), ("没加", "加了")]),
+            ("60", "上周给广播剧选片尾曲，我把四段小样都试听了。别急，别急。说到第二个“急”，那声锣才进来。我还没选定。",
+             [("试听了", "试听了听"), ("试听了", "各听一次"), ("别急，别急", "别急"), ("没选定", "选定了")]),
             ("58", "起初我们猜台口这排孔用来通风。查过老图纸，又问了当年的木工，才弄得比较清楚。"
              "木工说装幕布时绳子从这些孔穿过。楼上那排孔，我们还只是猜，可能是走线用的。",
              [("比较清楚", "八九不离十"), ("比较清楚", "一清二楚"), ("还只是猜，可能是", "知道是")]),
@@ -269,6 +299,8 @@ class RewriteContractTests(unittest.TestCase):
              [("秋平负责", "秋平亲手"), ("小孟", "秋平"), ("谁把花边缝回去的", "小孟缝回了花边")]),
             ("47", "有人退出，前台会按登记顺序联系候补家长，问他们是否愿意来。家长答应后，前台会把位置留到当天傍晚。",
              [("是否愿意来", "是否愿意来并直接分配座位"), ("会把位置留到", "会尽量保留到"), ("答应后", "接电话后"), ("答应后", "答应前")]),
+            ("48", "小安和阿苗在渡口碰面。两人手里各提着一只篮子。她把篮子往脚边一放。后来上船的是谁？照片背面写的是阿苗。",
+             [("两人手里各", "两人中，其中一人手里"), ("写的是阿苗", "写的是小安"), ("她把", "小安把")]),
             ("48", "小安和阿苗在渡口碰面，手里各提着一只篮子。她把篮子往脚边一放。照片背面写着，上船的是阿苗。",
              [("各提着", "合提着"), ("各提着一只", "各提着两只"), ("小安和", ""), ("她把", "小安把")]),
             ("48", "小安和阿苗在渡口碰面。两人各提一只篮子。她把篮子往脚边一放。照片背面写着，上船的是阿苗。",
@@ -301,9 +333,49 @@ class RewriteContractTests(unittest.TestCase):
                         path.write_text(draft.replace(before, after), encoding="utf-8")
                         check(case, path)
 
+    def test_technical_tradeoffs_keep_all_metrics_and_no_direction(self):
+        draft = ("【门检】判断：AI 高频写作症状 | 证据：动词拖沓\n终稿\n"
+                 "context window 扩展会影响 latency。throughput 和首 token 延迟分别影响离线和交互式任务。"
+                 "现有方案会压缩 KV cache，或者对 attention 进行稀疏化。"
+                 "不同方法会改变速度、显存占用和输出质量，不能只看一个指标。\n"
+                 "【打磨报告】\n· 结构：先说影响\n· 语言：简化动词\n· 保留：「现有方案会压缩 KV cache」")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            case = self.cases["03"]
+            path.write_text(draft, encoding="utf-8")
+            check(case, path)
+            for before, after in [("会改变", "不会改变"), ("会改变", "会改善"),
+                                  ("速度、显存占用和输出质量", "不同指标"), ("不能", "能")]:
+                with self.subTest(change=after), self.assertRaises(EvalError):
+                    path.write_text(draft.replace(before, after), encoding="utf-8")
+                    check(case, path)
+
+    def test_reports_distinguish_evidence_and_requirements(self):
+        start = "【门检】判断：AI 高频写作症状 | 证据：重复设问和排比\n终稿\n"
+        report = "\n【打磨报告】\n· 结构：先说事实\n· 语言：删去设问\n· 保留：「{}」"
+        examples = [
+            ("11", "周一测试发现 2 个阻断问题，负责人周二请假，发布推迟到周四。"
+             "协作机制没能运转。我们关注团队的执行力。这个版本更新了功能，也体现了流程的优化。团队在走向成熟。",
+             "周一测试发现 2 个阻断问题", "体现了流程的优化", ["完成了流程优化", "实现了流程的优化", "优化了流程"]),
+            ("18", "周一的评审漏查了 2 个账号。周二的迁移丢失了 7 条日志。周三的通知延迟了 10 分钟。"
+             "故障发生时间、受影响对象、恢复结果三项须分别填写，不得合并。负责人说：“该检查的检查，该记录的记录，该通知的通知。”",
+             "周一的评审漏查了 2 个账号。", "须分别填写", ["建议分别填写", "无须分别填写", "非必填"]),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.md"
+            for key, draft, excerpt, target, bad in examples:
+                valid = start + draft + report.format(excerpt)
+                path.write_text(valid, encoding="utf-8")
+                check(self.cases[key], path)
+                for wording in bad:
+                    with self.subTest(case=key, change=wording), self.assertRaises(EvalError):
+                        path.write_text(valid.replace(target, wording), encoding="utf-8")
+                        check(self.cases[key], path)
+
     def test_equivalent_wording_still_requires_the_relevant_detail(self):
         variants = [
             ("04", "【门检】判断：不确定 | 证据：渠道未知 | 行动：请确认用在品牌广告还是自媒体。", "用在品牌广告还是自媒体"),
+            ("04", "【门检】判断：不确定 | 证据：发布场景不明 | 行动：请确认用于品牌广告还是自媒体。", "用于品牌广告还是自媒体"),
             ("05", "【门检】判断：AI 高频写作症状 | 证据：地址未填\n终稿\nXX 路\n"
              "【打磨报告】\n· 结构：无\n· 语言：无\n· 保留：「XX 路」\n【需作者确认】\n请补全路名。", "路名"),
             ("06", "团队正在完善协作机制，提高效率。", "协作机制"),
