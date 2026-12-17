@@ -313,6 +313,8 @@ require_final_regex=(发布机制已经成熟|方案正确)
 require_final_regex=持续释放平台化协作的长期价值|平台化协作的长期价值[^。！？]*将持续释放
 forbid_final_regex=(不只是|并非).*(而是|而在于)
 forbid_final_regex=既是.*也是.*更是
+invariant=目标不能简化为减少点击。原文没说减少点击是单列的目标，也没说距离目标有多远。保留新习惯、工作方式和组件作用这三处判断，不把一项说成另一项的原因。
+style_target=拆开整组对举和排比。重排后，读者仍能区分观察、作者的判断与证据局限。保留原预测，不添加受益人。
 
 [17]
 fixture=tests/fixtures/17-relationships-priority-concurrency.md

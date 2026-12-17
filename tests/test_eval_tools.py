@@ -45,6 +45,11 @@ class EvalToolsTests(unittest.TestCase):
             self.assertEqual(sum(x["mapping"]["A"] == "candidate"
                                  for x in answer["cases"].values()), 2)
             for case_id, key in answer["cases"].items():
+                case = cases[case_id]
+                for hint in (*case.invariants, *case.style_targets):
+                    self.assertNotIn(hint, first)
+                    self.assertNotIn(hint, second)
+                    self.assertIn(hint, read_text(args.out_dir / "checklist.md"))
                 for doc, prefix in ((first, ""), (second, "reverse_")):
                     mapping = key[prefix + "mapping"]
                     a, b = mapping["A"], mapping["B"]
