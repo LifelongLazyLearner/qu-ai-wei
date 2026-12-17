@@ -8,6 +8,8 @@ qu-ai-wei rewrites **Simplified Chinese** that shows common AI-writing symptoms 
 
 This README is available in several languages, but the skill itself edits prose whose primary language is Simplified Chinese. Necessary product names, technical terms, abbreviations, and other embedded terms are preserved.
 
+The edit depends on what the reader needs. In instructions, readers should see who each step applies to before they act. In an explanation, claims stay close to the evidence. In a personal story, the editor follows the author’s phrasing and timing. You get one draft.
+
 ## See It Work
 
 [Compare three Simplified Chinese drafts and their rewrites](../README.md#看效果). Pick a version before revealing which one used qu-ai-wei. See the [editing examples](../references/examples.md) for details.

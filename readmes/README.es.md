@@ -8,6 +8,8 @@ qu-ai-wei reescribe textos en **chino simplificado** que presentan patrones frec
 
 El README está disponible en varios idiomas, pero el skill edita textos cuyo idioma principal es el chino simplificado. Conserva los nombres de producto, términos técnicos, abreviaturas y demás expresiones insertadas cuando son necesarias.
 
+La revisión depende de lo que necesite quien lee. En unas instrucciones, se aclara a quién le corresponde cada paso antes de indicar qué hacer. En una explicación, cada afirmación queda cerca de las pruebas que la respaldan. En un relato personal se cuidan el ritmo y las expresiones del autor. Recibes una sola versión.
+
 ## Demostración
 
 [Compara tres borradores en chino simplificado y sus versiones revisadas](../README.md#看效果). Elige antes de descubrir qué versión usó qu-ai-wei. Consulta también los [ejemplos de edición](../references/examples.md).

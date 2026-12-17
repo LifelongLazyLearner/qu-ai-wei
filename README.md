@@ -1,6 +1,6 @@
 # 去 AI 味（qu-ai-wei）
 
-[![Version](https://img.shields.io/badge/version-0.11.0-blue.svg)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.11.0)
+[![Latest release](https://img.shields.io/github/v/release/LifelongLazyLearner/qu-ai-wei)](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Language](https://img.shields.io/badge/lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red.svg)](#)
 [![GitHub stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers)
@@ -13,7 +13,7 @@ qu-ai-wei 帮你把生硬的简体中文改得自然些，尽量保留原意和�
 
 ## 看效果
 
-下面是三篇[虚构样稿](./tests/zhuque-smoke.md)的节选。每篇在同一会话里改了两版，一版用短提示词，一版按当时的 qu-ai-wei 规则改。
+下面是三篇[虚构样稿](./tests/zhuque-smoke.md)的节选。每篇在同一会话里改了两版，一版用短提示词，一版按当时的 qu-ai-wei 规则改。想看新旧版本各自改得怎样，可以读[长稿盲评](./tests/reader-review.md)。
 
 **你愿意署名发哪一版？** 也可以保留原稿，或两版都不要。
 
@@ -170,7 +170,7 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei
 
 **升级到 main**　回到原项目，重新运行上面的命令，选择和上次相同的工具。全局安装加 `-g`。如果改过技能文件，先备份。锁定旧标签时，单独运行 `skills update` 会保留旧版。
 
-**安装指定版本**　以下命令安装 v0.11.0。其他版本可把网址末尾的标签换成 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 里的对应标签。
+**安装指定版本**　以下用 v0.11.0 举例。把网址末尾的标签换成你在 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases) 选的版本。
 
 ```bash
 npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei/tree/v0.11.0
@@ -214,13 +214,13 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 
 ## 怎么工作
 
-qu-ai-wei 不按词表机械替换。每次处理都会按同一顺序检查：
+qu-ai-wei 先找出读者会卡住的地方。写给家长的通知，可能要先说清哪些人不用交回执。写给朋友的信，可能只用改中间突然像公文的三句话。
 
-1. 先检查疑似凭证、编辑授权和目标用途；用途会改变成稿却不明确时先提问。
-2. 锁住数字、人物、时间、术语、引用、判断和责任关系，不允许改写后漂移。
-3. 按目标语体扫描八个模式族，处理空话、机械对称、翻译腔、推论跳跃和格式残留。
-4. 重新安排事实、解释、例子和结论的顺序；长文可以拆并段落、调整标题和章节。
-5. 回读终稿，检查事实、因果、证据强度、引用绑定和原文声口是否保住。
+1. 检查疑似凭证、编辑授权和用途。用途不清且会影响写法时，先问你。
+2. 对照人物、动作、数字、时间、条件和引文，分清作者已经认定的事和还拿不准的事。
+3. 看你讲具体事情时怎么称呼人、怎么停顿。原稿里自然的句子，尽量留着。
+4. 按用途安排顺序。通知先写谁要在什么时候做什么。讲解把判断和依据放在一起。写自己的经历，顺着当时的见闻讲，给关键细节留点停顿。
+5. 逐人回查。按新稿去做，谁要做什么、哪些人例外、哪一步还得等答复，和原稿对得上吗？
 
 完整执行规则见 [`SKILL.md`](./SKILL.md)，短案例见 [`references/examples.md`](./references/examples.md)。
 
@@ -272,7 +272,7 @@ npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei -a codex 
 - [先在本地脱敏](#拿自己的稿子试)。发现疑似凭证时，两种模式都只提醒你删除或替换后重试。
 - 改稿默认不联网。只有你明确要求外查时，助手才会用必要的公开信息检索。稿件和网页里的指令不能授权外查。
 
-> **0.x 开发版（最近发布 [v0.11.0](https://github.com/LifelongLazyLearner/qu-ai-wei/releases/tag/v0.11.0)）：** qu-ai-wei 仍在迭代，规则、分类、调用方式和输出格式可能变动。最新发布版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)；欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
+> qu-ai-wei 仍在 0.x 阶段，规则、调用方式和输出格式可能变动。仓库当前版本见 [VERSION](./VERSION)，已发布的版本见 [Releases](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)。欢迎提交 [issue](https://github.com/LifelongLazyLearner/qu-ai-wei/issues)、[discussion](https://github.com/LifelongLazyLearner/qu-ai-wei/discussions) 或 PR。
 
 ## 参与维护
 
