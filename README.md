@@ -72,6 +72,8 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 
 助手会直接给你一版正文。措辞可能和上面的示例不同。读一遍，看看客户能否分清哪天会收到回信、哪天有望发货。
 
+第二次用去 AI 味时，你保留了哪处修改，又撤回了哪处？欢迎在 [GitHub Issues](https://github.com/LifelongLazyLearner/qu-ai-wei/issues) 里说说原因。留言是公开的，请别贴原稿或个人信息。
+
 ## 怎么让助手按你的意思改
 
 - **只想润色几句**，可以说「只改第二段，其他地方原样保留」。
