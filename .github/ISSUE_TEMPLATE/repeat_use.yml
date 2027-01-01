@@ -1,0 +1,52 @@
+name: 再次使用反馈
+description: 第二次或之后再用时，哪处修改值得留，哪处想撤回？不用贴原文。
+title: "[使用反馈] 再次使用去 AI 味"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的留言公开可见。** 请勿在标题或正文里贴原稿、改稿、截图、个人信息或内部资料。
+        请回想自己最近一次使用，只选一处想说的修改。想反馈另一处时，可以在同一条留言下补充，不用重复开单。
+  - type: dropdown
+    id: use-count
+    attributes:
+      label: 你本人用过几次？
+      options:
+        - 第一次
+        - 第二次
+        - 三次或更多
+        - 记不清或没有亲自用过
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: 这处修改你最后怎么处理了？
+      options:
+        - 保留
+        - 撤回
+        - 自己又改了
+        - 还没决定
+        - 没有收到改稿
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 最主要的原因是什么？
+      options:
+        - 读起来更自然
+        - 意思更清楚
+        - 原意变了
+        - 事实、数字或条件变了
+        - 不像我平时的语气
+        - 改动太少
+        - 没有按要求改
+        - 其他或暂时说不清
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 还有什么想补充的？（选填）
+      description: 只描述改动的类型和影响，不要贴原文、改稿或任何敏感信息。
