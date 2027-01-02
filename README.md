@@ -4,7 +4,7 @@ qu-ai-wei 是装在 Claude Code、Codex 等 AI 助手里的简体中文改稿技
 
 语言：简体中文 | [English](./readmes/README.en.md) | [日本語](./readmes/README.ja.md) | [한국어](./readmes/README.ko.md) | [Español](./readmes/README.es.md)
 
-[首次安装](#安装) · [已安装，直接试改](#试改一段) · [比较两种改法](#看效果) · [改错了怎么办](#核对原意)
+[首次安装](#安装) | [已安装，直接试改](#试改一段) | [比较两种改法](#看效果) | [改错了怎么办](#核对原意)
 
 ## 客户催发货，怎么回信？
 
@@ -101,7 +101,7 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 
 假设终稿写的是「这次撤销的是尚未结算的授权，不属于退款。银行一般会在三个工作日内恢复可用额度。」看报告的这一行就能对照。
 
-> · 保留：「银行通常会在三个工作日内恢复可用额度」→「银行一般会在三个工作日内恢复可用额度」
+> 保留：「银行通常会在三个工作日内恢复可用额度」→「银行一般会在三个工作日内恢复可用额度」
 
 「一般」保留了「通常」的分寸，「三个工作日」也没变。如果两边一字不差，只引一次。需要合看几段才能判断时，报告会标出两稿中的位置。没点名时，助手会选一处容易改偏的内容。这里只展示一处对照，其他关键事实和引文仍要核对。原稿本身有疑点时，另看「需作者确认」。
 
@@ -119,7 +119,7 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 - 改稿时会核对数字、条件、引文和判断的语气。默认不联网查证，只有你明确要求外查时才会检索必要的公开信息。发送或发布前，请自己再核对关键事实。
 - 「AI 味」指读起来生硬、空泛或重复的表达。单凭这些特征无法判断谁写了文章。本技能不协助规避学校、期刊或公司的 AI 使用规定。
 
-[更多改稿示例](./references/examples.md) · [常见写法](./references/pattern-catalog.md) · [哪些内容要保留](./references/editing-boundaries.md) · [完整规则](./SKILL.md)
+[更多改稿示例](./references/examples.md) | [常见写法](./references/pattern-catalog.md) | [哪些内容要保留](./references/editing-boundaries.md) | [完整规则](./SKILL.md)
 
 ## 看效果
 
@@ -152,7 +152,7 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 </details>
 
 <details>
-<summary>再选一次 · 一封读书通讯</summary>
+<summary>再选一次，一封读书通讯</summary>
 
 前两期通讯都以「欢迎回复」收尾，一共收到一封回信。第三期末尾，作者问读者这周哪一页读了两遍。五封回信里，三封只写了页码。
 
@@ -184,7 +184,7 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 </details>
 
 <details>
-<summary>再选一次 · 图书室办旧物交换</summary>
+<summary>再选一次，图书室办旧物交换</summary>
 
 **原稿**
 
