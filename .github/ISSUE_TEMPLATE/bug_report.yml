@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        请提供一份最小复现。提交前删除人名、公司名、内部信息、密钥和其他敏感内容。
+        **这里的留言公开可见。** 请用虚构的短文重现问题。标题和正文都不要贴真实稿件、截图、个人信息、内部资料或密钥。
 
   - type: dropdown
     id: problem-type
@@ -40,8 +40,8 @@ body:
   - type: textarea
     id: input
     attributes:
-      label: 原文与请求
-      description: 粘贴触发问题的简体中文原文，以及你对 agent 说的话
+      label: 虚构示例与请求
+      description: 用虚构示例和请求重现问题，例如「帮我改这句话：我们争取周四发货。」如果无法安全复现，只写任务类型和要求。
     validations:
       required: true
 
@@ -49,7 +49,7 @@ body:
     id: actual
     attributes:
       label: 实际结果
-      description: 粘贴 agent 实际返回的内容；普通模式请保留门检和打磨报告
+      description: 只写虚构示例的结果或描述现象。例如「删掉了‘争取’，发货日期变成了承诺」。
     validations:
       required: true
 
@@ -66,5 +66,5 @@ body:
     attributes:
       label: 隐私确认
       options:
-        - label: 我已删除不应公开的敏感信息。
+        - label: 我已检查标题和正文，没有贴出真实稿件或敏感信息。
           required: true
