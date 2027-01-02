@@ -125,7 +125,7 @@ def check_editor_contract(root: Path, skill: str) -> None:
     require_text(examples, examples_path, '体现了流程优化')
     if '完成了功能更新和流程优化' in examples:
         raise EvalError(f'{examples_path}: example strengthens reflected optimization into a completed fact')
-    require_text(skill, 'SKILL.md', '· 保留：「原文片段」→「终稿片段」')
+    require_text(skill, 'SKILL.md', '保留：「原文片段」→「终稿片段」')
 
 
 def check_package(root: Path, skill: str) -> None:

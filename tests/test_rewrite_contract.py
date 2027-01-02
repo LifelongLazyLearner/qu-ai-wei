@@ -77,11 +77,11 @@ class RewriteContractTests(unittest.TestCase):
         source = read_text(case.fixture).strip()
         self.assertIn(source, section)
         final = re.search(r"假设终稿写的是「(.+?)」", section)[1]
-        line = re.search(r"^> · 保留：(.+)$", section, re.M)[1]
+        line = re.search(r"^> 保留：(.+)$", section, re.M)[1]
         shared = line.split("→")[0]
 
         def verify(draft, excerpt):
-            report = f"【门检】\n终稿\n{draft}\n【打磨报告】\n· 结构：先说操作\n· 语言：拆句\n· 保留：{excerpt}"
+            report = f"【门检】\n终稿\n{draft}\n【打磨报告】\n结构：先说操作\n语言：拆句\n保留：{excerpt}"
             check_preservation(source, draft, report, case.preserved_pattern)
 
         verify(final, line)
@@ -94,7 +94,7 @@ class RewriteContractTests(unittest.TestCase):
             (final, line.replace("一般", "通常")),
             (final.replace("一般", "一定"), line.replace("一般", "一定")),
             (final.replace("内恢复", "后恢复"), line.replace("三个工作日内恢复", "三个工作日后恢复")),
-            (final, line + "\n· 补充：无"),
+            (final, line + "\n补充：无"),
         ):
             with self.subTest(excerpt=invalid), self.assertRaises(EvalError):
                 verify(draft, invalid)
@@ -217,7 +217,7 @@ class RewriteContractTests(unittest.TestCase):
         notice = ("【门检】判断：AI 高频写作症状 | 证据：重复口号\n终稿\n"
                   "项目连续两周没有推进。团队评审了三次，没人拍板。效率出了问题，"
                   "也给了我们重新认识问题的机会。我们会完善协作机制。虽然仍有挑战，只要大家一起努力，未来依然值得期待。\n"
-                  "【打磨报告】\n· 结构：先写事实\n· 语言：合并复述\n· 保留：「团队评审了三次，没人拍板。」")
+                  "【打磨报告】\n结构：先写事实\n语言：合并复述\n保留：「团队评审了三次，没人拍板。」")
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "draft.md"
             for wording in ("重新认识问题的机会", "机会重新审视问题", "更新认知的契机",
@@ -376,7 +376,7 @@ class RewriteContractTests(unittest.TestCase):
                  "context window 扩展会影响 latency。throughput 和首 token 延迟分别影响离线和交互式任务。"
                  "现有方案会压缩 KV cache，或者对 attention 进行稀疏化。"
                  "不同方法会改变速度、显存占用和输出质量，不能只看一个指标。\n"
-                 "【打磨报告】\n· 结构：先说影响\n· 语言：简化动词\n· 保留：「现有方案会压缩 KV cache」")
+                 "【打磨报告】\n结构：先说影响\n语言：简化动词\n保留：「现有方案会压缩 KV cache」")
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "draft.md"
             case = self.cases["03"]
@@ -398,7 +398,7 @@ class RewriteContractTests(unittest.TestCase):
 
     def test_reports_distinguish_evidence_and_requirements(self):
         start = "【门检】判断：AI 高频写作症状 | 证据：重复设问和排比\n终稿\n"
-        report = "\n【打磨报告】\n· 结构：先说事实\n· 语言：删去设问\n· 保留：「{}」"
+        report = "\n【打磨报告】\n结构：先说事实\n语言：删去设问\n保留：「{}」"
         examples = [
             ("11", "周一测试发现 2 个阻断问题，负责人周二请假，发布推迟到周四。"
              "协作机制没能运转。我们关注团队的执行力。这个版本更新了功能，也体现了流程上的优化。团队在走向成熟。",
@@ -429,7 +429,7 @@ class RewriteContractTests(unittest.TestCase):
             ("04", "【门检】判断：不确定 | 证据：渠道未知 | 行动：请确认用在品牌广告还是自媒体，哪些话须照留。", "用在品牌广告还是自媒体"),
             ("04", "【门检】判断：不确定 | 证据：发布场景不明 | 行动：请确认用于品牌广告还是自媒体，哪些话须保留。", "用于品牌广告还是自媒体"),
             ("05", "【门检】判断：AI 高频写作症状 | 证据：地址未填\n终稿\nXX 路\n"
-             "【打磨报告】\n· 结构：无\n· 语言：无\n· 保留：「XX 路」\n【需作者确认】\n请补全路名。", "路名"),
+             "【打磨报告】\n结构：无\n语言：无\n保留：「XX 路」\n【需作者确认】\n请补全路名。", "路名"),
             ("06", "团队正在完善协作机制，提高效率。", "协作机制"),
         ]
         with tempfile.TemporaryDirectory() as directory:
@@ -464,7 +464,7 @@ class RewriteContractTests(unittest.TestCase):
         case = self.cases["09"]
         source = read_text(case.fixture).strip()
         deadline = source.split("。")[1] + "。"
-        report = f"\n【打磨报告】\n· 结构：保留纠错\n· 语言：无\n· 保留：「{deadline}」"
+        report = f"\n【打磨报告】\n结构：保留纠错\n语言：无\n保留：「{deadline}」"
         reply = "【门检】\n终稿\n" + source + report
         emotion = ("【门检】判断：已有可辨识声口（已授权编辑）\n终稿\n"
                    "周三我在公园等了他半小时。我气的是他一直没告诉我他会晚到，倒不是气他迟到。"

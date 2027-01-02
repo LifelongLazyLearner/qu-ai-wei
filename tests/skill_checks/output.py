@@ -70,10 +70,10 @@ def check_preservation(source: str, final: str, output: str, pattern: re.Pattern
     rows = [line.strip() for line in report.splitlines() if line.strip()]
     labels = ("结构", "语言", "保留")
     if len(rows) != len(labels) or not all(
-        re.match(rf"· {name}：\s*\S", row) for row, name in zip(rows, labels)
+        re.match(rf"{name}：\s*\S", row) for row, name in zip(rows, labels)
     ):
         raise EvalError("expected three report rows")
-    match = re.fullmatch(r"· 保留：\s*「(.+?)」(?:\s*→\s*「(.+)」)?", rows[2])
+    match = re.fullmatch(r"保留：\s*「(.+?)」(?:\s*→\s*「(.+)」)?", rows[2])
     if not match:
         raise EvalError("expected one shared excerpt or a source → final pair")
     before, after = match.groups()

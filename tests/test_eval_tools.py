@@ -98,7 +98,7 @@ class EvalToolsTests(unittest.TestCase):
         case = read_cases()["09"]
         raw = (
             "【门检】判断：AI 高频写作症状\n## 终稿\n撤销尚未结算的授权，并非退款。银行通常会在三个工作日内恢复可用额度。\n"
-            "【打磨报告】\n· 结构：先说操作\n· 语言：拆句\n· 保留：「银行通常会在三个工作日内恢复可用额度」\n"
+            "【打磨报告】\n结构：先说操作\n语言：拆句\n保留：「银行通常会在三个工作日内恢复可用额度」\n"
         )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / case.output_file
