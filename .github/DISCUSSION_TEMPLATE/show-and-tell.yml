@@ -3,15 +3,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        分享一份 qu-ai-wei 的真实运行样本，帮助项目发现漏判、误判和过度修正。
+        这里的标题、示例和补充说明都会公开。请用虚构内容重新运行一次，只分享这次测试中可以公开的部分。不要上传原稿、对话截图或完整日志。
 
-        不必贴全文，只贴需要讨论的句子也可以。提交前请删除人名、公司名、内部信息、密钥和其他敏感内容。
+        如果无法安全重现，直接描述你做了什么和遇到的问题，不必提供任何原句。
 
   - type: textarea
     id: original
     attributes:
-      label: 原文与请求
-      description: 粘贴已脱敏的简体中文原文，以及你对 agent 说的话
+      label: 测试内容和修改要求
+      description: 例如「把这条通知写短一点，保留时间限制。周六可能闭馆，周五再确认。」
     validations:
       required: true
 
@@ -19,7 +19,7 @@ body:
     id: output
     attributes:
       label: qu-ai-wei 的结果
-      description: 普通模式请尽量保留门检、终稿和打磨报告；内嵌模式贴实际正文即可
+      description: 写出测试中实际发生的变化。若无法重现，请注明，并概述原先的问题。不要猜测工具会怎么改。
     validations:
       required: true
 
@@ -41,7 +41,7 @@ body:
     id: notes
     attributes:
       label: 具体说明
-      description: 指出对应原句和终稿，说明哪里应保留或怎样修改
+      description: 说明你希望保留哪些信息，或哪里可以改得更好
 
   - type: input
     id: host
@@ -66,5 +66,5 @@ body:
     attributes:
       label: 使用许可
       options:
-        - label: 我已删除敏感信息，并同意项目将这份样本用于规则改进和回归测试。
+        - label: 我已核对全部字段，没有泄露私人资料，同意项目将这份样本用于规则改进和回归测试。
           required: true

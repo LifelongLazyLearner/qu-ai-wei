@@ -6,21 +6,21 @@ body:
   - type: markdown
     attributes:
       value: |
-        单个词出现一次通常不构成 AI 腔。请说明它在什么语体、结构或密度下会出问题，并删除敏感信息。
+        这是公开讨论区。标题和所有回答都请避开私人文稿、客户资料、截图和可识别身份的线索。只遮住名字不一定安全。
 
   - type: textarea
     id: pattern
     attributes:
       label: 模式与判定边界
-      description: 描述需要处理的结构，也说明什么情况下不应处理
+      description: 请说明是否亲眼见过、属于哪类文章、什么情况下会显得生硬。推测请标明，不要编造出处。也请举出可以保留这种写法的场合。
     validations:
       required: true
 
   - type: textarea
     id: examples
     attributes:
-      label: 原文示例
-      description: 提供一个或几个真实、已脱敏的例子；不要为提交 issue 编造来源
+      label: 自拟示例或结构描述
+      description: 用无关的虚构情境说明写法。例如「一把雨伞，撑起的是整座城市的温度」。不方便举例时，可以只写结构，如「把普通物件的作用拔高为宏大价值」。
     validations:
       required: true
 
@@ -71,5 +71,5 @@ body:
     attributes:
       label: 隐私确认
       options:
-        - label: 我已删除不应公开的敏感信息。
+        - label: 我确认没有引用私人材料，已区分实际观察和个人猜想。
           required: true
