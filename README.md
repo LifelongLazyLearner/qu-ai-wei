@@ -4,6 +4,8 @@ qu-ai-wei 是装在 Claude Code、Codex 等 AI 助手里的简体中文改稿技
 
 语言：简体中文 | [English](./readmes/README.en.md) | [日本語](./readmes/README.ja.md) | [한국어](./readmes/README.ko.md) | [Español](./readmes/README.es.md)
 
+[首次安装](#安装) · [已安装，直接试改](#试改一段) · [比较两种改法](#看效果) · [改错了怎么办](#核对原意)
+
 ## 客户催发货，怎么回信？
 
 客户问什么时候能发货。你还没法确定发货日期，但可以答应周三下午给他回信。
@@ -17,8 +19,6 @@ qu-ai-wei 是装在 Claude Code、Codex 等 AI 助手里的简体中文改稿技
 > 我们会抓紧补货，争取在周四前发货。周三下午给您回音。
 
 「积极推进补货落地」说成「抓紧补货」就够了。「争取」得留着，删了就等于答应客户周四前发货。最后一句已经很清楚，原样保留。
-
-[安装](#安装) · [试改一段](#试改一段) · [比较两种改法](#看效果)
 
 ## 安装
 
@@ -72,8 +72,6 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 
 助手会直接给你一版正文。措辞可能和上面的示例不同。读一遍，看看客户能否分清哪天会收到回信、哪天有望发货。
 
-第二次用去 AI 味时，你保留了哪处修改，又撤回了哪处？欢迎在 [GitHub Issues](https://github.com/LifelongLazyLearner/qu-ai-wei/issues) 里说说原因。留言是公开的，请别贴原稿或个人信息。
-
 ## 怎么让助手按你的意思改
 
 - **只想润色几句**，可以说「只改第二段，其他地方原样保留」。
@@ -81,6 +79,10 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 - **想调整长文顺序**，可以说「重写这篇复盘，把每个结论和支持它的数据放在一起，保留原来的小标题」。
 
 ## 核对原意
+
+如果助手把「争取周四前发货」改成了「周四前发货」，先别发给客户。可以直接回复它：
+
+> 我还不能确定发货日期。请保留「争取」，只承诺周三下午回信。其他地方别改。
 
 想看改了哪里，把「只给终稿」换成「附打磨报告，重点核对发货时间」。报告会简述结构和措辞的变化，并摘出一处原文和改稿供你核对。拿开头的邮件举例，你可以这样对照两稿。
 
@@ -212,18 +214,10 @@ test -d "$skill/.git" && git -C "$skill" sparse-checkout disable
 
 项目仍在 0.x 阶段，规则和输出格式可能变化。查看[当前版本](./VERSION)或[已发布版本](https://github.com/LifelongLazyLearner/qu-ai-wei/releases)。
 
-如果助手改偏了意思，欢迎在 [Issues](https://github.com/LifelongLazyLearner/qu-ai-wei/issues) 里贴出脱敏后的原句、改稿和你想保留的意思。提交 PR 前可参考[本地验证说明](./tests/README.md)。
+[反馈一处修改](https://github.com/LifelongLazyLearner/qu-ai-wei/issues/new?template=repeat_use.yml)时，只需选择使用次数、处理方式和原因，不用贴稿子。遇到触发或改写错误，可以用虚构的例子[报告问题](https://github.com/LifelongLazyLearner/qu-ai-wei/issues/new?template=bug_report.yml)。这两处留言都公开，请勿贴出真实稿件、截图或个人信息。
+
+提交 PR 前可参考[本地验证说明](./tests/README.md)。
 
 ## 来源与许可
 
 方法受 [humanizer](https://github.com/blader/humanizer) 启发，中文翻译腔规则参考 [yage.ai](https://yage.ai/share/ai-chinese-translationese-20260418.html)。本项目采用 [MIT License](./LICENSE)。
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=lifelonglazylearner%2Fqu-ai-wei&type=date&legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=lifelonglazylearner/qu-ai-wei&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=lifelonglazylearner/qu-ai-wei&type=date&legend=top-left" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=lifelonglazylearner/qu-ai-wei&type=date&legend=top-left" />
-  </picture>
-</a>
