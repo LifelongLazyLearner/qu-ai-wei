@@ -6,7 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        单个词出现一次通常不构成 AI 腔。请说明它在什么语体、结构或密度下会出问题，并删除敏感信息。
+        **这里的留言公开可见。** 请不要在标题或正文贴未公开的原稿、截图或个人信息。即使隐去姓名，具体事件也可能让人认出当事人。
+
+        单个词出现一次通常不构成 AI 腔。请说明你在哪类文本里见过这种写法，什么情况下读起来不自然。
 
   - type: textarea
     id: pattern
@@ -19,8 +21,8 @@ body:
   - type: textarea
     id: examples
     attributes:
-      label: 原文示例
-      description: 提供一个或几个真实、已脱敏的例子；不要为提交 issue 编造来源
+      label: 仿写例句或句式说明
+      description: 请根据实际见过的写法仿写。保留句式，换掉人物、事件和数字。例如「阳台的番茄从三颗长到九颗，不仅是数量的增长，更是耐心的沉淀。」如果仍能认出原文，只描述句式。请注明是仿写，不要虚构出处。
     validations:
       required: true
 
@@ -71,5 +73,5 @@ body:
     attributes:
       label: 隐私确认
       options:
-        - label: 我已删除不应公开的敏感信息。
+        - label: 我已检查标题和正文，没有贴出未公开的原稿或能认出具体个人、机构的细节。
           required: true
