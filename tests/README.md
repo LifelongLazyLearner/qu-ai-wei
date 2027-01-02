@@ -118,3 +118,9 @@ bash tests/check-runs.sh tests/runs/<版本-模型>
 | 64 | 读到中段还听得出写信的是谁 | 条件和询问的口吻，指定保留的头尾 |
 
 成对盲评请给两名评审发相反排列的文件，分别封存选择和证据。具体命令见[盲评说明](blind-review/README.md)。
+
+## Reader acceptance before delivery
+
+For every change to a prompt, example, reply, error or entry point, name the intended writer and the task they can finish. Remove material whose absence changes no decision, understanding, trust, safety or recovery. Move optional detail behind the action it supports. Never discard the writer's meaning, uncertainty, protected wording, required disclosures or credential warnings. Keep maintainer diagnostics outside the draft.
+
+Exercise the published entry point as a first-time writer and as someone recovering from a bad result. Check that a writer can try a safe example, distinguish a target from a promise, correct a lost qualifier and report an issue without revealing the draft. For an empty or blocked request, verify that the next safe action is clear. Record what worked on the intended revision separately from local checks and untested outcomes.
